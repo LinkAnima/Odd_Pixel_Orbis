@@ -11,7 +11,7 @@ export const isPlanet = (f: Field): f is PlanetField => (f as PlanetField).kind 
 import { writeGlb } from "../export/glb";
 import { writeObj } from "../export/obj";
 
-export const GENERATOR = "Odd Pixel Terrain Engine 0.3";
+export const GENERATOR = "Terrain Engine 0.3 (Odd Pixel)";
 
 export type Job =
   | { kind: "generate"; id: number; gen: GenSettings; size: number; res: number; planetRadius?: number }

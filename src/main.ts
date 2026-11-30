@@ -36,7 +36,7 @@ const THEME_KEY = "oddpixel.terrain.theme";
 
 function defaultProject(): Project {
   return {
-    app: "odd-pixel-terrain-engine", version: 1, mode: "planet",
+    app: "terrain-engine", version: 1, mode: "planet",
     planet: { radius: PLANET_PRESETS[0].radius, res: PLANET_PRESETS[0].res },
     planetGen: structuredClone(PLANET_PRESETS[0].gen),
     plane: { size: 4000, res: 256 },
@@ -69,9 +69,9 @@ let lastSnap = JSON.stringify(project);
 let pickMode: null | { kind: "field"; feature: number; key: string } | { kind: "path"; feature: number } = null;
 
 function sanitize(p: Project | null): Project | null {
-  if (!p || p.app !== "odd-pixel-terrain-engine" || !p.plane || !p.gen) return null;
+  if (!p || (p.app !== "terrain-engine" && p.app !== "odd-pixel-terrain-engine") || !p.plane || !p.gen) return null;
   const d = defaultProject();
-  return { ...d, ...p, plane: { ...d.plane, ...p.plane }, export: { ...d.export, ...p.export }, mesh: { ...d.mesh, ...p.mesh },
+  return { ...d, ...p, app: "terrain-engine", plane: { ...d.plane, ...p.plane }, export: { ...d.export, ...p.export }, mesh: { ...d.mesh, ...p.mesh },
     gen: { ...p.gen, features: p.gen.features ?? [] }, mode: p.mode === "planet" ? "planet" : "plane",
     planet: { ...d.planet, ...p.planet }, planetGen: p.planetGen ? { ...p.planetGen, features: p.planetGen.features ?? [] } : d.planetGen };
 }
@@ -264,7 +264,7 @@ function endPick() {
 function renderHeader() {
   const theme = document.documentElement.dataset.theme ?? "dark";
   header.replaceChildren(
-    h("div", { class: "brand", innerHTML: MARK + `<div><div class="word">Odd Pixel</div><div class="label sub">Terrain Engine</div></div>` }),
+    h("div", { class: "brand", innerHTML: MARK + `<div><div class="word">Terrain Engine</div><div class="label sub">by Odd Pixel</div></div>` }),
     seg<"plane" | "planet">([["plane", "Plane"], ["planet", "Planet"]], project.mode, (m) => {
       if (m === project.mode) return;
       project.mode = m; selected = -1; endPickSilently(); commit(); renderAll(); regen();
@@ -719,7 +719,7 @@ async function openProject() {
   if (!file) return;
   try {
     const p = sanitize(JSON.parse(await file.text()));
-    if (!p) throw new Error("not an Odd Pixel Terrain Engine project");
+    if (!p) throw new Error("not a Terrain Engine project");
     project = p;
     selected = -1;
     commit();

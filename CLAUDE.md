@@ -1,6 +1,9 @@
-# Odd Pixel Terrain Engine: notes for Claude
+# Terrain Engine: notes for Claude
 
-Terrain and planet generator for games, by Odd Pixel (the owner's games studio). One TypeScript
+**Terrain Engine** is the product name; **Odd Pixel** is the team behind it (the owner's games
+studio): say "Terrain Engine" for the app, credit Odd Pixel as the maker ("by Odd Pixel").
+
+Terrain and planet generator for games. One TypeScript
 codebase that runs in the browser and as an Electron desktop app. It merges three of the owner's
 earlier tools (originals in `reference/`):
 
@@ -92,7 +95,8 @@ All runtime libraries are bundled into `dist/index.html`, so `dependencies` is e
 - **Hosted as a claude.ai artifact**, `<a download>` is blocked; `src/ui/dom.ts` uses the page's
   `downloads` capability when present and zips non-allowlisted types (.glb/.obj). Elsewhere it is
   a normal download (Electron shows a save dialog).
-- Projects save as `.opterrain.json` (`Project` in `src/core/types.ts`); the last session is
+- Projects save as `.opterrain.json` (`Project` in `src/core/types.ts`; `app` is "terrain-engine",
+  older files say "odd-pixel-terrain-engine" and still open); the last session is
   restored from localStorage (wrapped in try/catch).
 
 ## Status

@@ -1,4 +1,6 @@
-# Odd Pixel Terrain Engine
+# Terrain Engine
+
+By **Odd Pixel**.
 
 Generates terrain meshes for games. One TypeScript codebase that runs in the browser and as an
 Electron desktop app. Stages 1–3 of the plan: flat terrain, low-poly meshes and planets.
@@ -96,7 +98,7 @@ builds are attached to the run as artifacts instead.
 The builds are not code-signed, so the first launch shows a warning:
 
 - **macOS:** "can't be opened because Apple cannot check it". Right-click the app > Open > Open,
-  or run `xattr -cr "/Applications/Odd Pixel Terrain Engine.app"`.
+  or run `xattr -cr "/Applications/Terrain Engine.app"`.
 - **Windows:** SmartScreen "Windows protected your PC". More info > Run anyway.
 
 To sign later, add an Apple Developer ID certificate (`CSC_LINK`, `CSC_KEY_PASSWORD`, plus

@@ -1,6 +1,6 @@
 {
-  "name": "odd-pixel-terrain-engine",
-  "productName": "Odd Pixel Terrain Engine",
+  "name": "terrain-engine",
+  "productName": "Terrain Engine",
   "version": "0.3.0",
   "description": "Terrain and planet generator for games: low-poly meshes from noise, features and real-world heightmaps. Web + desktop.",
   "author": "Odd Pixel",
@@ -39,8 +39,9 @@
   },
   "build": {
     "appId": "games.oddpixel.terrainengine",
-    "productName": "Odd Pixel Terrain Engine",
-    "artifactName": "odd-pixel-terrain-engine-${version}-${os}-${arch}.${ext}",
+    "productName": "Terrain Engine",
+    "copyright": "Copyright © Odd Pixel",
+    "artifactName": "terrain-engine-${version}-${os}-${arch}.${ext}",
     "files": [
       "dist/**",
       "electron/**",
@@ -90,10 +91,10 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "odd-pixel-terrain-engine-${version}-win-${arch}-setup.${ext}"
+      "artifactName": "terrain-engine-${version}-win-${arch}-setup.${ext}"
     },
     "portable": {
-      "artifactName": "odd-pixel-terrain-engine-${version}-win-${arch}-portable.${ext}"
+      "artifactName": "terrain-engine-${version}-win-${arch}-portable.${ext}"
     },
     "linux": {
       "target": [
@@ -116,5 +117,5 @@
     },
     "publish": []
   },
-  "desktopName": "odd-pixel-terrain-engine.desktop"
+  "desktopName": "terrain-engine.desktop"
 }

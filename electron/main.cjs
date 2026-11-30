@@ -1,4 +1,4 @@
-// Odd Pixel Terrain Engine - desktop shell. Loads the same single-file build as the web app.
+// Terrain Engine (by Odd Pixel) - desktop shell. Loads the same single-file build as the web app.
 const { app, BrowserWindow, shell, Menu } = require("electron");
 const path = require("node:path");
 
@@ -9,7 +9,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 700,
     backgroundColor: "#0E0E10",
-    title: "Odd Pixel Terrain Engine",
+    title: "Terrain Engine",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: { contextIsolation: true, sandbox: true },
   });
