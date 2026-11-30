@@ -56,8 +56,9 @@ jobs:
           TE_SMOKE_SHOT: ${{ github.workspace }}\screenshot-Windows.png
         run: |
           $p = Start-Process -FilePath "dist-app\win-unpacked\Terrain Engine.exe" -ArgumentList "--smoke-test" -Wait -PassThru
-          Get-Content $env:TE_SMOKE_OUT -ErrorAction SilentlyContinue
-          if ($p.ExitCode -ne 0) { exit 1 }
+          $r = (Get-Content $env:TE_SMOKE_OUT -Raw -ErrorAction SilentlyContinue) -replace "\s+", " "
+          if ($p.ExitCode -ne 0) { Write-Output "::error title=Self-test (Windows)::$r"; exit 1 }
+          Write-Output "::notice title=Self-test (Windows)::$r"
 
       - name: Test the app (Mac)
         if: runner.os == 'macOS'
@@ -67,8 +68,9 @@ jobs:
         run: |
           code=0
           "dist-app/mac-arm64/Terrain Engine.app/Contents/MacOS/Terrain Engine" --smoke-test || code=$?
-          cat "$TE_SMOKE_OUT" || true
-          exit $code
+          r=$(tr -s ' \n' ' ' < "$TE_SMOKE_OUT" 2>/dev/null || echo "no report")
+          if [ $code -ne 0 ]; then echo "::error title=Self-test (Mac)::$r"; exit 1; fi
+          echo "::notice title=Self-test (Mac)::$r"
 
       - name: Test the app (Linux)
         if: runner.os == 'Linux'
@@ -79,8 +81,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null
           code=0
           xvfb-run -a -s "-screen 0 1600x1000x24" dist-app/linux-unpacked/terrain-engine --no-sandbox --smoke-test || code=$?
-          cat "$TE_SMOKE_OUT" || true
-          exit $code
+          r=$(tr -s ' \n' ' ' < "$TE_SMOKE_OUT" 2>/dev/null || echo "no report")
+          if [ $code -ne 0 ]; then echo "::error title=Self-test (Linux)::$r"; exit 1; fi
+          echo "::notice title=Self-test (Linux)::$r"
 
       - name: Collect the installers
         shell: bash

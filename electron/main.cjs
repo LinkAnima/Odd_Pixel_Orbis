@@ -58,8 +58,15 @@ function createWindow() {
   });
   if (s.maximized) win.maximize();
   win.loadFile(PAGE);
-  win.once("ready-to-show", () => { if (!SMOKE) win.show(); });
+  // the self-test shows the window without focus: a hidden window captures as a blank image on Windows / Linux
+  win.once("ready-to-show", () => { if (SMOKE) win.showInactive(); else win.show(); });
   win.webContents.once("did-finish-load", () => { if (SMOKE) runSmoke(); });
+  if (SMOKE) {
+    // collect page errors for the report
+    win.webContents.on("dom-ready", () => win.webContents.executeJavaScript(
+      "window.__errors = []; addEventListener('error', (e) => __errors.push(String(e.message))); addEventListener('unhandledrejection', (e) => __errors.push(String(e.reason))); true").catch(() => {}));
+    win.webContents.on("console-message", (e) => { if (e.level === "error") console.log("[page] " + e.message); });
+  }
 
   // exports and project saves open the system's save dialog
   win.webContents.session.on("will-download", (_e, item) => {
@@ -144,6 +151,7 @@ async function runSmoke() {
     await win.webContents.reload();
     await new Promise((res) => win.webContents.once("did-finish-load", res));
     r.planet_ready = await until(`${ready} && ${T}.project.mode === "planet"`, 120);
+    if (!r.planet_ready) throw new Error("the starter planet was not ready after 120 s");
     r.planet = await js(`({ triangles: ${T}.pieces.lodTriangles[0], radius: ${T}.project.planet.radius })`);
     r.worker = await js(`${T}.usingWorker`);
     r.webgl = await js(`${T}.viewport.has3D`);
@@ -158,10 +166,15 @@ async function runSmoke() {
     }
     await js(`${T}.setMode("plane"); true`);
     r.plane_ready = await until(`${ready} && ${T}.project.mode === "plane"`, 120);
+    if (!r.plane_ready) throw new Error("the flat terrain was not ready after 120 s");
     r.plane = await js(`({ triangles: ${T}.pieces.lodTriangles[0], size: ${T}.project.plane.size })`);
-    r.ok = !!(r.planet_ready && r.planet.triangles > 0 && r.worker && r.webgl && r.fonts.grotesk && r.fonts.mono &&
+    // WebGL is reported, not required: some build machines (VMs without a GPU) can't provide it, and the app
+    // keeps working without it (the 3D view shows a message instead)
+    r.ok = !!(r.planet_ready && r.planet.triangles > 0 && r.worker && r.fonts.grotesk && r.fonts.mono &&
       r.export_glb_bytes > 0 && r.export_obj_bytes > 0 && r.plane_ready && r.plane.triangles > 0);
   } catch (e) { r.error = String(e && e.message || e); }
+  // page errors help explain a failure
+  try { r.page_errors = await js("(window.__errors || []).slice(0, 5)"); } catch (e) {}
   finishSmoke(r);
 }
 
