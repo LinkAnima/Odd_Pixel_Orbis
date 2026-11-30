@@ -1,0 +1,1791 @@
+[
+ {
+  "name": "RIDGE",
+  "title": "KINETIC CHAOS",
+  "gen": {
+   "name": "ridge",
+   "seed": 7,
+   "features": [
+    {
+     "type": "ridge",
+     "z": 0,
+     "height": 120,
+     "width": 383.341,
+     "passes": [
+      -1500.03,
+      83.335,
+      1583.37
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "CANYON",
+  "title": "FAULT LINE",
+  "gen": {
+   "name": "canyon",
+   "seed": 21,
+   "floor": 173,
+   "base": 140,
+   "rough": 70,
+   "features": [
+    {
+     "type": "canyon",
+     "floor": 27,
+     "width": 316.673,
+     "bank": 183.337,
+     "points": [
+      [
+       -500.01,
+       9333.52
+      ],
+      [
+       -333.34,
+       7500.15
+      ],
+      [
+       166.67,
+       2500.05
+      ],
+      [
+       -583.345,
+       1166.69
+      ],
+      [
+       416.675,
+       -166.67
+      ],
+      [
+       -500.01,
+       -1333.36
+      ],
+      [
+       250.005,
+       -2500.05
+      ],
+      [
+       0,
+       -7500.15
+      ],
+      [
+       166.67,
+       -9333.52
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 43,
+     "width": 250.005,
+     "bank": 166.67,
+     "points": [
+      [
+       416.675,
+       -166.67
+      ],
+      [
+       1833.37,
+       -1000.02
+      ],
+      [
+       2333.38,
+       -2333.38
+      ],
+      [
+       3000.06,
+       -6666.8
+      ],
+      [
+       3500.07,
+       -9333.52
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "CRATER",
+  "title": "IMPACT",
+  "gen": {
+   "name": "crater",
+   "seed": 33,
+   "base": 130,
+   "rough": 45,
+   "features": [
+    {
+     "type": "crater",
+     "centre": [
+      0,
+      -500.01
+     ],
+     "radius": 1416.7,
+     "rim": 230,
+     "rim_width": 233.338,
+     "floor": 23,
+     "breaches": [
+      90,
+      210,
+      330
+     ],
+     "breach_width": 283.339
+    }
+   ]
+  }
+ },
+ {
+  "name": "GAUNTLET",
+  "title": "DOUBLE TAP",
+  "gen": {
+   "name": "gauntlet",
+   "seed": 44,
+   "base": 150,
+   "features": [
+    {
+     "type": "ridge",
+     "z": 500.01,
+     "height": 130,
+     "width": 266.672,
+     "passes": [
+      -1333.36,
+      1166.69
+     ],
+     "curve": 100.002,
+     "curve_freq": 0.00119998
+    },
+    {
+     "type": "ridge",
+     "z": -916.685,
+     "height": 150,
+     "width": 283.339,
+     "passes": [
+      -166.67,
+      1666.7
+     ],
+     "curve": 133.336,
+     "curve_freq": 0.000959981
+    }
+   ]
+  }
+ },
+ {
+  "name": "MESAS",
+  "title": "MONOLITH",
+  "gen": {
+   "name": "mesas",
+   "seed": 55,
+   "base": 70,
+   "rough": 25,
+   "features": [
+    {
+     "type": "mesa",
+     "centre": [
+      -1166.69,
+      -1500.03
+     ],
+     "radius": 400.008,
+     "top": 227
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      750.015,
+      -1833.37
+     ],
+     "radius": 333.34,
+     "top": 253
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      1500.03,
+      -833.35
+     ],
+     "radius": 300.006,
+     "top": 193
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -500.01,
+      -583.345
+     ],
+     "radius": 266.672,
+     "top": 173
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -1666.7,
+      -166.67
+     ],
+     "radius": 300.006,
+     "top": 207
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      500.01,
+      333.34
+     ],
+     "radius": 233.338,
+     "top": 163
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -833.35,
+      1000.02
+     ],
+     "radius": 250.005,
+     "top": 153
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      1333.36,
+      1166.69
+     ],
+     "radius": 283.339,
+     "top": 187
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -3666.74,
+      -3000.06
+     ],
+     "radius": 500.01,
+     "top": 267
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      3500.07,
+      -1000.02
+     ],
+     "radius": 433.342,
+     "top": 233
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -3333.4,
+      1500.03
+     ],
+     "radius": 366.674,
+     "top": 213
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      3166.73,
+      2666.72
+     ],
+     "radius": 466.676,
+     "top": 247
+    }
+   ]
+  }
+ },
+ {
+  "name": "ESCARPMENT",
+  "title": "HIGH GROUND",
+  "gen": {
+   "name": "escarpment",
+   "seed": 66,
+   "base": 120,
+   "features": [
+    {
+     "type": "escarpment",
+     "z": -333.34,
+     "height": 260,
+     "width": 150.003,
+     "curve": 200.004,
+     "curve_freq": 0.000899982,
+     "gullies": [
+      -1500.03,
+      166.67,
+      1666.7
+     ],
+     "gully_width": 200.004,
+     "gully_depth": 0.8
+    }
+   ]
+  }
+ },
+ {
+  "name": "OUTSKIRTS",
+  "title": "SMALL HOURS",
+  "gen": {
+   "name": "outskirts",
+   "seed": 201,
+   "base": 180,
+   "rough": 40,
+   "features": [
+    {
+     "type": "flatten",
+     "centre": [
+      0,
+      -833.35
+     ],
+     "size": [
+      2166.71,
+      1500.03
+     ],
+     "edge": 416.675
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1666.7,
+      -1833.37
+     ],
+     "radius": 833.35,
+     "height": 160
+    }
+   ]
+  }
+ },
+ {
+  "name": "STAIRWAY",
+  "title": "STAIRWAY",
+  "gen": {
+   "name": "stairway",
+   "seed": 207,
+   "base": 220,
+   "rough": 50,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      -1833.37
+     ],
+     "radius": 2500.05,
+     "height": 260,
+     "sharp": 1.2
+    },
+    {
+     "type": "terraces",
+     "step": 35,
+     "offset": 7,
+     "strength": 0.85,
+     "riser": 0.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "SADDLE",
+  "title": "SADDLE POINT",
+  "gen": {
+   "name": "saddle",
+   "seed": 211,
+   "base": 150,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      -1833.37,
+      -1166.69
+     ],
+     "radius": 1666.7,
+     "height": 480,
+     "sharp": 1.3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1833.37,
+      -1166.69
+     ],
+     "radius": 1666.7,
+     "height": 480,
+     "sharp": 1.3
+    },
+    {
+     "type": "ridge",
+     "z": -1166.69,
+     "height": 300,
+     "width": 500.01,
+     "passes": [
+      0
+     ],
+     "pass_width": 416.675,
+     "pass_depth": 0.75
+    }
+   ]
+  }
+ },
+ {
+  "name": "MOONSCAPE",
+  "title": "TRANQUILITY",
+  "gen": {
+   "name": "moonscape",
+   "seed": 217,
+   "base": 60,
+   "rough": 25,
+   "features": [
+    {
+     "type": "crater",
+     "centre": [
+      -1333.36,
+      -1500.03
+     ],
+     "radius": 433.342,
+     "rim": 90,
+     "rim_width": 116.669,
+     "floor": 17
+    },
+    {
+     "type": "crater",
+     "centre": [
+      500.01,
+      -2000.04
+     ],
+     "radius": 500.01,
+     "rim": 100,
+     "rim_width": 125.003,
+     "floor": 23
+    },
+    {
+     "type": "crater",
+     "centre": [
+      1500.03,
+      -833.35
+     ],
+     "radius": 366.674,
+     "rim": 80,
+     "rim_width": 100.002,
+     "floor": 29
+    },
+    {
+     "type": "crater",
+     "centre": [
+      -500.01,
+      -666.68
+     ],
+     "radius": 333.34,
+     "rim": 70,
+     "rim_width": 91.6685,
+     "floor": 31
+    },
+    {
+     "type": "crater",
+     "centre": [
+      -1833.37,
+      333.34
+     ],
+     "radius": 400.008,
+     "rim": 80,
+     "rim_width": 100.002,
+     "floor": 19
+    },
+    {
+     "type": "crater",
+     "centre": [
+      833.35,
+      500.01
+     ],
+     "radius": 300.006,
+     "rim": 60,
+     "rim_width": 83.335,
+     "floor": 27
+    },
+    {
+     "type": "crater",
+     "centre": [
+      -666.68,
+      1166.69
+     ],
+     "radius": 266.672,
+     "rim": 50,
+     "rim_width": 75.0015,
+     "floor": 33
+    },
+    {
+     "type": "crater",
+     "centre": [
+      2000.04,
+      1666.7
+     ],
+     "radius": 433.342,
+     "rim": 80,
+     "rim_width": 100.002,
+     "floor": 21
+    },
+    {
+     "type": "crater",
+     "centre": [
+      -4166.75,
+      -2500.05
+     ],
+     "radius": 1166.69,
+     "rim": 180,
+     "floor": 23
+    },
+    {
+     "type": "crater",
+     "centre": [
+      3833.41,
+      -3333.4
+     ],
+     "radius": 1333.36,
+     "rim": 200,
+     "floor": 29
+    },
+    {
+     "type": "crater",
+     "centre": [
+      3333.4,
+      3000.06
+     ],
+     "radius": 1000.02,
+     "rim": 150,
+     "floor": 31
+    },
+    {
+     "type": "crater",
+     "centre": [
+      -3666.74,
+      3166.73
+     ],
+     "radius": 833.35,
+     "rim": 140,
+     "floor": 27
+    }
+   ]
+  }
+ },
+ {
+  "name": "RIG",
+  "title": "BLACK GOLD",
+  "gen": {
+   "name": "rig",
+   "seed": 223,
+   "floor": -70,
+   "base": 40,
+   "rough": 15,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      4333.42
+     ],
+     "radius": 3666.74,
+     "height": 160,
+     "sharp": 0.6
+    }
+   ]
+  }
+ },
+ {
+  "name": "GLACIER",
+  "title": "WHITEOUT",
+  "gen": {
+   "name": "glacier",
+   "seed": 229,
+   "floor": 120,
+   "base": 260,
+   "rough": 60,
+   "features": [
+    {
+     "type": "ridge",
+     "angle": 1.5708,
+     "z": 0,
+     "height": -230,
+     "width": 633.346
+    },
+    {
+     "type": "canyon",
+     "floor": 47,
+     "width": 366.674,
+     "bank": 266.672,
+     "points": [
+      [
+       -5666.78,
+       -1833.37
+      ],
+      [
+       -2500.05,
+       -1500.03
+      ],
+      [
+       -1166.69,
+       -1166.69
+      ],
+      [
+       -250.005,
+       -833.35
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 53,
+     "width": 366.674,
+     "bank": 266.672,
+     "points": [
+      [
+       5666.78,
+       -333.34
+      ],
+      [
+       2500.05,
+       -500.01
+      ],
+      [
+       1166.69,
+       -750.015
+      ],
+      [
+       250.005,
+       -1000.02
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "DUNES",
+  "title": "SANDSTORM",
+  "gen": {
+   "name": "dunes",
+   "seed": 233,
+   "base": 50,
+   "rough": 20,
+   "features": [
+    {
+     "type": "dunes",
+     "angle": 0.35,
+     "wavelength": 433.342,
+     "amp": 55
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      -1500.03,
+      -1500.03
+     ],
+     "radius": 300.006,
+     "top": 173
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      1666.7,
+      -500.01
+     ],
+     "radius": 250.005,
+     "top": 157
+    }
+   ]
+  }
+ },
+ {
+  "name": "RIFT",
+  "title": "FRACTURE",
+  "gen": {
+   "name": "rift",
+   "seed": 241,
+   "base": 170,
+   "rough": 50,
+   "features": [
+    {
+     "type": "ridge",
+     "angle": -0.45,
+     "z": -333.34,
+     "height": -240,
+     "width": 183.337,
+     "passes": [
+      -1500.03,
+      833.35
+     ],
+     "pass_width": 200.004,
+     "pass_depth": 0.8
+    }
+   ]
+  }
+ },
+ {
+  "name": "HARBOUR",
+  "title": "DOCKSIDE",
+  "gen": {
+   "name": "harbour",
+   "seed": 251,
+   "floor": -50,
+   "base": 50,
+   "rough": 15,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      4333.42
+     ],
+     "radius": 3333.4,
+     "height": 220,
+     "sharp": 0.7
+    },
+    {
+     "type": "flatten",
+     "centre": [
+      0,
+      1083.36
+     ],
+     "size": [
+      5000.1,
+      2333.38
+     ],
+     "floor": 8,
+     "edge": 250.005
+    }
+   ]
+  }
+ },
+ {
+  "name": "AMPHITHEATRE",
+  "title": "ARENA ROCK",
+  "gen": {
+   "name": "amphitheatre",
+   "seed": 257,
+   "base": 140,
+   "features": [
+    {
+     "type": "crater",
+     "centre": [
+      0,
+      333.34
+     ],
+     "radius": 1666.7,
+     "rim": 280,
+     "rim_width": 283.339,
+     "floor": 33
+    }
+   ]
+  }
+ },
+ {
+  "name": "FJORD",
+  "title": "DEEP WATER",
+  "gen": {
+   "name": "fjord",
+   "seed": 263,
+   "floor": 280,
+   "base": 160,
+   "rough": 60,
+   "features": [
+    {
+     "type": "canyon",
+     "floor": 13,
+     "width": 400.008,
+     "bank": 100.002,
+     "points": [
+      [
+       416.675,
+       5666.78
+      ],
+      [
+       250.005,
+       2500.05
+      ],
+      [
+       -500.01,
+       1500.03
+      ],
+      [
+       500.01,
+       500.01
+      ],
+      [
+       -416.675,
+       -500.01
+      ],
+      [
+       583.345,
+       -1500.03
+      ],
+      [
+       0,
+       -2500.05
+      ],
+      [
+       -500.01,
+       -5666.78
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 17,
+     "width": 300.006,
+     "bank": 100.002,
+     "points": [
+      [
+       583.345,
+       -1500.03
+      ],
+      [
+       2166.71,
+       -2166.71
+      ],
+      [
+       5666.78,
+       -2500.05
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "SERPENT",
+  "title": "SIDEWINDER",
+  "gen": {
+   "name": "serpent",
+   "seed": 271,
+   "base": 160,
+   "features": [
+    {
+     "type": "ridge",
+     "z": -166.67,
+     "height": 200,
+     "width": 266.672,
+     "curve": 750.015,
+     "curve_freq": 0.00209996,
+     "passes": [
+      -1833.37,
+      333.34,
+      2166.71
+     ],
+     "pass_width": 183.337
+    },
+    {
+     "type": "ridge",
+     "z": -1500.03,
+     "height": 180,
+     "width": 250.005,
+     "curve": 583.345,
+     "curve_freq": 0.00239995,
+     "passes": [
+      -833.35,
+      1333.36
+     ],
+     "pass_width": 183.337
+    }
+   ]
+  }
+ },
+ {
+  "name": "INDUSTRIAL",
+  "title": "SLAG HEAP",
+  "gen": {
+   "name": "industrial",
+   "seed": 281,
+   "base": 120,
+   "rough": 30,
+   "features": [
+    {
+     "type": "flatten",
+     "centre": [
+      0,
+      -1000.02
+     ],
+     "size": [
+      3500.07,
+      2166.71
+     ],
+     "edge": 500.01
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1500.03,
+      333.34
+     ],
+     "radius": 366.674,
+     "height": 90,
+     "sharp": 2
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1333.36,
+      166.67
+     ],
+     "radius": 333.34,
+     "height": 80,
+     "sharp": 2
+    }
+   ]
+  }
+ },
+ {
+  "name": "BOMBARDMENT",
+  "title": "CROSSFIRE",
+  "gen": {
+   "name": "bombardment",
+   "seed": 283,
+   "base": 110,
+   "features": [
+    {
+     "type": "crater",
+     "centre": [
+      -1000.02,
+      -1166.69
+     ],
+     "radius": 833.35,
+     "rim": 160,
+     "rim_width": 183.337,
+     "floor": 23,
+     "breaches": [
+      80
+     ]
+    },
+    {
+     "type": "crater",
+     "centre": [
+      1083.36,
+      -1500.03
+     ],
+     "radius": 700.014,
+     "rim": 140,
+     "rim_width": 166.67,
+     "floor": 27,
+     "breaches": [
+      110
+     ]
+    },
+    {
+     "type": "crater",
+     "centre": [
+      0,
+      166.67
+     ],
+     "radius": 583.345,
+     "rim": 120,
+     "rim_width": 150.003,
+     "floor": 33,
+     "breaches": [
+      90,
+      270
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "CITADEL",
+  "title": "THE MOAT",
+  "gen": {
+   "name": "citadel",
+   "seed": 293,
+   "base": 120,
+   "features": [
+    {
+     "type": "crater",
+     "centre": [
+      0,
+      -1166.69
+     ],
+     "radius": 1000.02,
+     "rim": -110,
+     "rim_width": 150.003,
+     "bowl": false,
+     "breaches": [
+      90,
+      210,
+      330
+     ],
+     "breach_width": 200.004
+    },
+    {
+     "type": "mesa",
+     "centre": [
+      0,
+      -1166.69
+     ],
+     "radius": 633.346,
+     "top": 233,
+     "edge": 83.335
+    }
+   ]
+  }
+ },
+ {
+  "name": "ARCHIPELAGO",
+  "title": "LOW TIDE",
+  "gen": {
+   "name": "archipelago",
+   "seed": 307,
+   "floor": -40,
+   "base": 60,
+   "rough": 30,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      2250.05
+     ],
+     "radius": 700.014,
+     "height": 100,
+     "summit": 333.34
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1166.69,
+      -1500.03
+     ],
+     "radius": 533.344,
+     "height": 200
+    },
+    {
+     "type": "peak",
+     "centre": [
+      833.35,
+      -1833.37
+     ],
+     "radius": 466.676,
+     "height": 170,
+     "summit": 200.004
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1500.03,
+      -666.68
+     ],
+     "radius": 500.01,
+     "height": 180
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -500.01,
+      -666.68
+     ],
+     "radius": 366.674,
+     "height": 150,
+     "summit": 133.336
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1833.37,
+      333.34
+     ],
+     "radius": 466.676,
+     "height": 170
+    },
+    {
+     "type": "peak",
+     "centre": [
+      666.68,
+      500.01
+     ],
+     "radius": 416.675,
+     "height": 160
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -833.35,
+      1333.36
+     ],
+     "radius": 366.674,
+     "height": 140
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1833.37,
+      1500.03
+     ],
+     "radius": 500.01,
+     "height": 170
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -3833.41,
+      -2500.05
+     ],
+     "radius": 1000.02,
+     "height": 260
+    },
+    {
+     "type": "peak",
+     "centre": [
+      3666.74,
+      -1666.7
+     ],
+     "radius": 916.685,
+     "height": 240
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -3333.4,
+      2833.39
+     ],
+     "radius": 750.015,
+     "height": 200
+    },
+    {
+     "type": "peak",
+     "centre": [
+      4000.08,
+      3333.4
+     ],
+     "radius": 866.684,
+     "height": 230
+    }
+   ]
+  }
+ },
+ {
+  "name": "SPIRES",
+  "title": "NEEDLES",
+  "gen": {
+   "name": "spires",
+   "seed": 313,
+   "base": 110,
+   "rough": 40,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      -1500.03,
+      1000.02
+     ],
+     "radius": 250.005,
+     "height": 330,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -500.01,
+      1250.03
+     ],
+     "radius": 216.671,
+     "height": 280,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      750.015,
+      1083.36
+     ],
+     "radius": 266.672,
+     "height": 360,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1666.7,
+      833.35
+     ],
+     "radius": 233.338,
+     "height": 300,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1833.37,
+      -166.67
+     ],
+     "radius": 283.339,
+     "height": 420,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -833.35,
+      0
+     ],
+     "radius": 233.338,
+     "height": 300,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      166.67,
+      -250.005
+     ],
+     "radius": 250.005,
+     "height": 380,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1166.69,
+      -83.335
+     ],
+     "radius": 250.005,
+     "height": 340,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      2000.04,
+      -500.01
+     ],
+     "radius": 233.338,
+     "height": 300,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -1333.36,
+      -1000.02
+     ],
+     "radius": 266.672,
+     "height": 400,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -250.005,
+      -1166.69
+     ],
+     "radius": 250.005,
+     "height": 350,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      833.35,
+      -1083.36
+     ],
+     "radius": 283.339,
+     "height": 420,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      1666.7,
+      -1500.03
+     ],
+     "radius": 250.005,
+     "height": 360,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -2000.04,
+      -1833.37
+     ],
+     "radius": 266.672,
+     "height": 380,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -666.68,
+      -2083.38
+     ],
+     "radius": 250.005,
+     "height": 330,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      500.01,
+      -2250.05
+     ],
+     "radius": 266.672,
+     "height": 400,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -3666.74,
+      -1000.02
+     ],
+     "radius": 366.674,
+     "height": 450,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      3500.07,
+      -333.34
+     ],
+     "radius": 333.34,
+     "height": 420,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -3333.4,
+      1833.37
+     ],
+     "radius": 333.34,
+     "height": 380,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      3833.41,
+      2000.04
+     ],
+     "radius": 366.674,
+     "height": 400,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      -3833.41
+     ],
+     "radius": 383.341,
+     "height": 460,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -2833.39,
+      -3333.4
+     ],
+     "radius": 333.34,
+     "height": 420,
+     "sharp": 3
+    },
+    {
+     "type": "peak",
+     "centre": [
+      3000.06,
+      -3500.07
+     ],
+     "radius": 350.007,
+     "height": 440,
+     "sharp": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "SUMMIT",
+  "title": "KING OF THE HILL",
+  "gen": {
+   "name": "summit",
+   "seed": 331,
+   "base": 150,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      -833.35
+     ],
+     "radius": 2666.72,
+     "height": 420,
+     "sharp": 1.1,
+     "summit": 500.01
+    },
+    {
+     "type": "ridge",
+     "angle": 0.6,
+     "z": -688.347,
+     "height": 150,
+     "width": 200.004
+    },
+    {
+     "type": "ridge",
+     "angle": -0.6,
+     "z": -688.347,
+     "height": 150,
+     "width": 200.004
+    }
+   ]
+  }
+ },
+ {
+  "name": "SKY FORTRESS",
+  "title": "SKY FORTRESS",
+  "gen": {
+   "name": "skyfortress",
+   "seed": 347,
+   "base": 100,
+   "rough": 40,
+   "features": [
+    {
+     "type": "mesa",
+     "centre": [
+      0,
+      -1500.03
+     ],
+     "radius": 1083.36,
+     "top": 387,
+     "edge": 133.336
+    },
+    {
+     "type": "canyon",
+     "floor": 117,
+     "width": 250.005,
+     "bank": 200.004,
+     "points": [
+      [
+       0,
+       2000.04
+      ],
+      [
+       0,
+       -416.675
+      ],
+      [
+       -333.34,
+       -1166.69
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 153,
+     "width": 216.671,
+     "bank": 183.337,
+     "points": [
+      [
+       2500.05,
+       -1000.02
+      ],
+      [
+       833.35,
+       -1333.36
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "LABYRINTH",
+  "title": "MAZE RUNNER",
+  "gen": {
+   "name": "labyrinth",
+   "seed": 353,
+   "floor": 200,
+   "base": 120,
+   "rough": 50,
+   "features": [
+    {
+     "type": "canyon",
+     "floor": 37,
+     "width": 266.672,
+     "bank": 133.336,
+     "points": [
+      [
+       0,
+       5666.78
+      ],
+      [
+       0,
+       1833.37
+      ],
+      [
+       -1000.02,
+       1166.69
+      ],
+      [
+       -1000.02,
+       0
+      ],
+      [
+       -1833.37,
+       -666.68
+      ],
+      [
+       -1833.37,
+       -2500.05
+      ],
+      [
+       -1833.37,
+       -5666.78
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 43,
+     "width": 266.672,
+     "bank": 133.336,
+     "points": [
+      [
+       -1000.02,
+       1166.69
+      ],
+      [
+       333.34,
+       500.01
+      ],
+      [
+       333.34,
+       -500.01
+      ],
+      [
+       1333.36,
+       -1166.69
+      ],
+      [
+       1333.36,
+       -5666.78
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 41,
+     "width": 250.005,
+     "bank": 133.336,
+     "points": [
+      [
+       -1000.02,
+       0
+      ],
+      [
+       333.34,
+       -500.01
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 47,
+     "width": 250.005,
+     "bank": 133.336,
+     "points": [
+      [
+       1333.36,
+       -1166.69
+      ],
+      [
+       -333.34,
+       -1666.7
+      ],
+      [
+       -1833.37,
+       -1666.7
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 39,
+     "width": 250.005,
+     "bank": 133.336,
+     "points": [
+      [
+       333.34,
+       500.01
+      ],
+      [
+       2000.04,
+       833.35
+      ],
+      [
+       5666.78,
+       500.01
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "VOLCANO",
+  "title": "CALDERA",
+  "gen": {
+   "name": "volcano",
+   "seed": 367,
+   "base": 120,
+   "rough": 40,
+   "features": [
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      -833.35
+     ],
+     "radius": 2166.71,
+     "height": 430,
+     "sharp": 1.4
+    },
+    {
+     "type": "crater",
+     "centre": [
+      0,
+      -833.35
+     ],
+     "radius": 466.676,
+     "rim": 45,
+     "rim_width": 150.003,
+     "floor": 357,
+     "breaches": [
+      90
+     ],
+     "breach_width": 200.004
+    },
+    {
+     "type": "canyon",
+     "floor": 87,
+     "width": 233.338,
+     "bank": 250.005,
+     "points": [
+      [
+       -5666.78,
+       2500.05
+      ],
+      [
+       -2500.05,
+       1000.02
+      ],
+      [
+       -1166.69,
+       166.67
+      ],
+      [
+       -416.675,
+       -500.01
+      ]
+     ]
+    },
+    {
+     "type": "canyon",
+     "floor": 93,
+     "width": 233.338,
+     "bank": 250.005,
+     "points": [
+      [
+       5666.78,
+       2000.04
+      ],
+      [
+       2500.05,
+       666.68
+      ],
+      [
+       1083.36,
+       0
+      ],
+      [
+       416.675,
+       -416.675
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "SALT FLATS",
+  "title": "WHITE NOISE",
+  "gen": {
+   "name": "saltflats",
+   "seed": 379,
+   "base": 18,
+   "rough": 8,
+   "features": [
+    {
+     "type": "basin",
+     "centre": [
+      0,
+      0
+     ],
+     "radius": 5000.1,
+     "floor": 13,
+     "edge": 3333.4
+    },
+    {
+     "type": "peak",
+     "centre": [
+      -4333.42,
+      -3000.06
+     ],
+     "radius": 1500.03,
+     "height": 300
+    },
+    {
+     "type": "peak",
+     "centre": [
+      4166.75,
+      -2500.05
+     ],
+     "radius": 1333.36,
+     "height": 260
+    },
+    {
+     "type": "peak",
+     "centre": [
+      0,
+      -4500.09
+     ],
+     "radius": 1666.7,
+     "height": 320
+    }
+   ]
+  }
+ },
+ {
+  "name": "DOWNTOWN",
+  "title": "GLASS CANYON",
+  "gen": {
+   "name": "downtown",
+   "seed": 389,
+   "base": 120,
+   "rough": 30,
+   "features": [
+    {
+     "type": "flatten",
+     "centre": [
+      0,
+      -166.67
+     ],
+     "size": [
+      4833.43,
+      4500.09
+     ],
+     "edge": 500.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "DEEP SEA",
+  "title": "ABYSS",
+  "gen": {
+   "name": "deepsea",
+   "seed": 397,
+   "floor": -90,
+   "base": 30,
+   "rough": 10,
+   "features": []
+  }
+ }
+]
