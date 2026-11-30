@@ -45,6 +45,7 @@ npm run presets -- reference/nullstrike/levels.gd   # rebuild src/core/presets.j
 npx tsx scripts/sample-exports.ts <dir>              # write sample GLB / OBJ files
 ```
 
+Repository: https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine (branch `main`).
 Releases: push a tag `vX.Y.Z` -> `.github/workflows/release.yml` builds macOS (arm64 + x64
 dmg/zip), Windows (nsis + portable) and Linux (AppImage + tar.gz) and attaches them to a
 **draft** GitHub release. Builds are unsigned (see README). `pages.yml` deploys the web app to

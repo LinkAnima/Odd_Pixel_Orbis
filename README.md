@@ -2,6 +2,12 @@
 
 By **Odd Pixel**.
 
+[![CI](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/ci.yml)
+[![Release](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/release.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/release.yml)
+
+- **Desktop apps** (Windows, macOS, Linux): [Releases](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/releases)
+- **Web version**: https://linkanima.github.io/Odd_Pixel_Terrain_Engine/ (once GitHub Pages is switched on)
+
 Generates terrain meshes for games. One TypeScript codebase that runs in the browser and as an
 Electron desktop app. Stages 1–3 of the plan: flat terrain, low-poly meshes and planets.
 
@@ -91,7 +97,8 @@ builds are attached to the run as artifacts instead.
 | Windows | `-setup.exe` installer and `-portable.exe` |
 | Linux | `.AppImage` and `.tar.gz` |
 
-**GitHub Pages (one-time):** Settings > Pages > Source: GitHub Actions.
+**GitHub Pages (one-time):** Settings > Pages > Source: GitHub Actions, then re-run the
+"Web app (GitHub Pages)" workflow. Until then that workflow skips the deploy with a note.
 
 ### Signing
 

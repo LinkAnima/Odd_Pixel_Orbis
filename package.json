@@ -4,6 +4,15 @@
   "version": "0.3.0",
   "description": "Terrain and planet generator for games: low-poly meshes from noise, features and real-world heightmaps. Web + desktop.",
   "author": "Odd Pixel",
+  "license": "UNLICENSED",
+  "homepage": "https://linkanima.github.io/Odd_Pixel_Terrain_Engine/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/issues"
+  },
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
