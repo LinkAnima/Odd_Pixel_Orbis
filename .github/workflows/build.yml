@@ -1,0 +1,120 @@
+# Builds the desktop app (Electron) for Windows, Mac and Linux on GitHub's machines, and tests each one before
+# it can be downloaded:
+#   1. the code: unit tests (generator, low-poly meshes, planets, exports)
+#   2. the finished app: start it, wait for the starter planet, check the worker, fonts and 3D view, export GLB
+#      and OBJ, switch to a flat terrain, take a screenshot
+# Every push to main: download the installers from the run's page (Actions tab › the run › Artifacts).
+# A tag like v0.3.0 (Releases › Draft a new release): also publishes them on the Releases page.
+name: Build desktop apps
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, label: Windows }
+          - { os: macos-latest, label: Mac }
+          - { os: ubuntu-latest, label: Linux }
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"  # no paid signing certificate yet: the Mac app is signed ad hoc
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test the code
+        run: npm test
+
+      - name: Build the app
+        run: |
+          npm run build
+          npx electron-builder --publish never
+
+      - name: Test the app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          TE_SMOKE_OUT: ${{ runner.temp }}\smoke.json
+          TE_SMOKE_SHOT: ${{ github.workspace }}\screenshot-Windows.png
+        run: |
+          $p = Start-Process -FilePath "dist-app\win-unpacked\Terrain Engine.exe" -ArgumentList "--smoke-test" -Wait -PassThru
+          Get-Content $env:TE_SMOKE_OUT -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Test the app (Mac)
+        if: runner.os == 'macOS'
+        env:
+          TE_SMOKE_OUT: ${{ runner.temp }}/smoke.json
+          TE_SMOKE_SHOT: ${{ github.workspace }}/screenshot-Mac.png
+        run: |
+          code=0
+          "dist-app/mac-arm64/Terrain Engine.app/Contents/MacOS/Terrain Engine" --smoke-test || code=$?
+          cat "$TE_SMOKE_OUT" || true
+          exit $code
+
+      - name: Test the app (Linux)
+        if: runner.os == 'Linux'
+        env:
+          TE_SMOKE_OUT: ${{ runner.temp }}/smoke.json
+          TE_SMOKE_SHOT: ${{ github.workspace }}/screenshot-Linux.png
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null
+          code=0
+          xvfb-run -a -s "-screen 0 1600x1000x24" dist-app/linux-unpacked/terrain-engine --no-sandbox --smoke-test || code=$?
+          cat "$TE_SMOKE_OUT" || true
+          exit $code
+
+      - name: Collect the installers
+        shell: bash
+        run: |
+          mkdir -p out
+          for f in dist-app/TerrainEngine-*; do
+            case "$f" in *.blockmap|*.yml|*.yaml) ;; *) cp "$f" out/ ;; esac
+          done
+          ls -la out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TerrainEngine-${{ matrix.label }}
+          path: out/*
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Screenshot-${{ matrix.label }}
+          path: screenshot-*.png
+          if-no-files-found: ignore
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          pattern: TerrainEngine-*
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: out/*
+          generate_release_notes: true

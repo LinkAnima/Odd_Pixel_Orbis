@@ -806,5 +806,30 @@ if (boot) {
 }
 
 // for debugging from the console
-Object.assign(window, { oddpixel: { get project() { return project; }, get hf() { return hf; }, viewport } });
+/** The app's commands: used by the desktop menus (electron/main.cjs), its smoke test, and the console. */
+Object.assign(window, { oddpixel: {
+  get project() { return project; },
+  get hf() { return hf; },
+  get pieces() { return pieceSet; },
+  get busy() { return busy || needGen || needMesh; },
+  get usingWorker() { return runner.usingWorker; },
+  viewport,
+  newProject, openProject, saveProject, importLevels,
+  undo: doUndo, redo: doRedo,
+  exportAs(format: "glb" | "obj") { project.export.format = format; commit(); renderRight(); return doExport(); },
+  setMode(m: "plane" | "planet") {
+    if (m === project.mode) return;
+    project.mode = m; selected = -1; endPickSilently(); commit(); renderAll(); regen();
+  },
+  setTheme,
+  topView: () => viewport.topView(),
+  frame: () => viewport.frame(),
+  toggleWire: () => { viewport.setWire(!viewport.showWire); renderVtools(); },
+  /** Builds the current export in memory (no download) and returns its size in bytes. */
+  async exportBytes(format: "glb" | "obj" = "glb") {
+    if (!hf) return 0;
+    const r = await runner.export({ hf, mesh: { ...project.mesh }, settings: { ...project.export, format }, key: heightsKey() });
+    return r.parts.reduce((a, p) => a + (typeof p === "string" ? p.length : p.byteLength), 0);
+  },
+} });
 export type { Feature };

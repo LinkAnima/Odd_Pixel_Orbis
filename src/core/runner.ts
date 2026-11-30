@@ -10,6 +10,9 @@ export class Runner {
   private pending = new Map<number, Pending>();
   private nextId = 1;
 
+  /** True while jobs run in the background worker (false after a fallback to the main thread). */
+  get usingWorker(): boolean { return this.worker !== null; }
+
   constructor() {
     try {
       this.worker = new GenWorker();

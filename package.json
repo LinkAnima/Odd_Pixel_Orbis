@@ -29,7 +29,8 @@
     "dist:mac": "npm run build && electron-builder --mac --publish never",
     "dist:win": "npm run build && electron-builder --win --publish never",
     "dist:linux": "npm run build && electron-builder --linux --publish never",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:app": "electron . --smoke-test"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
@@ -49,37 +50,19 @@
   "build": {
     "appId": "games.oddpixel.terrainengine",
     "productName": "Terrain Engine",
-    "copyright": "Copyright © Odd Pixel",
-    "artifactName": "terrain-engine-${version}-${os}-${arch}.${ext}",
-    "files": [
-      "dist/**",
-      "electron/**",
-      "package.json"
-    ],
+    "copyright": "Odd Pixel",
     "directories": {
-      "output": "release",
+      "output": "dist-app",
       "buildResources": "electron"
     },
-    "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "arm64",
-            "x64"
-          ]
-        },
-        {
-          "target": "zip",
-          "arch": [
-            "arm64",
-            "x64"
-          ]
-        }
-      ],
-      "icon": "electron/icon.png",
-      "category": "public.app-category.graphics-design"
-    },
+    "files": [
+      "dist/index.html",
+      "electron/main.cjs",
+      "electron/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "publish": null,
     "win": {
       "target": [
         {
@@ -87,23 +70,38 @@
           "arch": [
             "x64"
           ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
         }
       ],
-      "icon": "electron/icon.png"
+      "icon": "electron/icon.ico"
     },
     "nsis": {
       "oneClick": false,
+      "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "terrain-engine-${version}-win-${arch}-setup.${ext}"
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Terrain Engine",
+      "artifactName": "TerrainEngine-Windows-Setup.${ext}"
     },
-    "portable": {
-      "artifactName": "terrain-engine-${version}-win-${arch}-portable.${ext}"
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "electron/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "TerrainEngine-Mac.${ext}"
+    },
+    "dmg": {
+      "title": "Terrain Engine",
+      "artifactName": "TerrainEngine-Mac.${ext}"
     },
     "linux": {
       "target": [
@@ -114,17 +112,19 @@
           ]
         },
         {
-          "target": "tar.gz",
+          "target": "deb",
           "arch": [
             "x64"
           ]
         }
       ],
-      "icon": "electron/icon.png",
       "category": "Graphics",
-      "syncDesktopName": true
-    },
-    "publish": []
+      "icon": "electron/icon.png",
+      "maintainer": "Odd Pixel",
+      "synopsis": "Terrain and planet generator for games",
+      "syncDesktopName": true,
+      "artifactName": "TerrainEngine-Linux.${ext}"
+    }
   },
   "desktopName": "terrain-engine.desktop"
 }

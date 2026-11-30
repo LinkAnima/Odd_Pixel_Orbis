@@ -23,7 +23,10 @@ function cssColor(name: string): THREE.Color {
 
 export class Viewport {
   readonly el: HTMLElement;
-  private renderer: THREE.WebGLRenderer;
+  private renderer: THREE.WebGLRenderer | null;
+  private canvas: HTMLCanvasElement;
+  /** False when WebGL is unavailable (the 3D view is off). */
+  get has3D() { return this.renderer !== null; }
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(45, 1, 1, 100000);
   private controls: OrbitControls;
@@ -49,10 +52,20 @@ export class Viewport {
 
   constructor(el: HTMLElement, private ev: ViewportEvents) {
     this.el = el;
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    el.prepend(this.renderer.domElement);
-    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    // Without WebGL (very old GPUs, blocked drivers) the 3D view is off but everything else still works.
+    try {
+      this.renderer = new THREE.WebGLRenderer({ antialias: true });
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      this.canvas = this.renderer.domElement;
+    } catch (e) {
+      console.warn("WebGL is not available: the 3D view is off.", e);
+      this.renderer = null;
+      this.canvas = document.createElement("canvas");
+      el.append(Object.assign(document.createElement("div"), { className: "nogl",
+        textContent: "The 3D view needs WebGL, which this computer's graphics driver has turned off. Generating and exporting still work." }));
+    }
+    el.prepend(this.canvas);
+    this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.12;
     this.controls.maxPolarAngle = Math.PI * 0.495;
@@ -62,9 +75,9 @@ export class Viewport {
     new ResizeObserver(() => this.resize()).observe(el);
     this.bindPointer();
     this.applyTheme();
-    this.renderer.setAnimationLoop(() => {
+    this.renderer?.setAnimationLoop(() => {
       this.controls.update();
-      this.renderer.render(this.scene, this.camera);
+      this.renderer!.render(this.scene, this.camera);
     });
   }
 
@@ -72,7 +85,7 @@ export class Viewport {
     const w = this.el.clientWidth;
     const h = this.el.clientHeight;
     if (!w || !h) return;
-    this.renderer.setSize(w, h, false);
+    this.renderer?.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
   }
@@ -474,7 +487,7 @@ export class Viewport {
 
   /** Ray-marches the heightfield: the ground point under the mouse, or null. */
   groundUnder(clientX: number, clientY: number): Vec2 | null {
-    const r = this.renderer.domElement.getBoundingClientRect();
+    const r = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     const ray = new THREE.Raycaster();
     ray.setFromCamera(ndc, this.camera);
@@ -546,7 +559,7 @@ export class Viewport {
   /** Screen position (client px) of a ground point. */
   screenPos(xz: Vec2): [number, number] | null {
     if (!this.hf && !this.pf) return null;
-    const r = this.renderer.domElement.getBoundingClientRect();
+    const r = this.canvas.getBoundingClientRect();
     const v = this.surfacePoint(xz).project(this.camera);
     if (v.z > 1) return null;
     return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
@@ -554,7 +567,7 @@ export class Viewport {
 
   private handleUnder(clientX: number, clientY: number): Handle | null {
     if ((!this.hf && !this.pf) || !this.handles.length) return null;
-    const r = this.renderer.domElement.getBoundingClientRect();
+    const r = this.canvas.getBoundingClientRect();
     let best: Handle | null = null;
     let bestD = 12;
     const v = new THREE.Vector3();
@@ -573,7 +586,7 @@ export class Viewport {
   }
 
   private bindPointer() {
-    const c = this.renderer.domElement;
+    const c = this.canvas;
     let downAt: [number, number] | null = null;
     c.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;

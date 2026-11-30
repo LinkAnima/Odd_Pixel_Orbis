@@ -2,8 +2,7 @@
 
 By **Odd Pixel**.
 
-[![CI](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/ci.yml)
-[![Release](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/release.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/release.yml)
+[![Build desktop apps](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/build.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/build.yml)
 
 - **Desktop apps** (Windows, macOS, Linux): [Releases](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/releases)
 - **Web version**: https://linkanima.github.io/Odd_Pixel_Terrain_Engine/ (once GitHub Pages is switched on)
@@ -50,68 +49,50 @@ Electron desktop app. Stages 1–3 of the plan: flat terrain, low-poly meshes an
 - **Projects** save and open as `.opterrain.json`. The last session is restored on start.
 - Void (dark) and Bone (light) themes.
 
-## Run it
+## Installing the desktop app
 
-Needs Node 22 (see `.nvmrc`).
+Download it from the [Releases](../../releases) page:
 
-```bash
-npm install
-npm run dev          # browser, with hot reload
-npm test             # generator, low-poly, planet and export tests
-npm run build        # dist/index.html: one self-contained file (web + Electron)
-npm run smoke        # headless check of the build, screenshots in smoke/ (needs Chrome)
-npm run electron     # desktop app
-npm run dist:win     # installer for this OS in release/ (also dist:mac, dist:linux)
-```
-
-Rebuild the NULLSTRIKE presets after changing courses:
-
-```bash
-npm run presets -- reference/nullstrike/levels.gd
-```
-
-## GitHub
-
-Three workflows in `.github/workflows/`:
-
-| Workflow | When | What |
+| System | File | First launch |
 |---|---|---|
-| `ci.yml` | every push to main and every pull request | tests and builds the web app |
-| `release.yml` | pushing a tag `v*`, or by hand | builds macOS (Apple silicon + Intel), Windows and Linux apps |
-| `pages.yml` | every push to main | publishes the web app on GitHub Pages |
+| Windows | `TerrainEngine-Windows-Setup.exe` | If Windows says it "protected your PC", click **More info › Run anyway**, then follow the installer. |
+| Mac (Apple silicon) | `TerrainEngine-Mac.dmg` | Open it and drag the app to Applications. The first time, macOS blocks it: open **System Settings › Privacy & Security** and click **Open Anyway**. |
+| Linux | `TerrainEngine-Linux.AppImage` or `.deb` | AppImage: make it executable (`chmod +x`) and run it. Debian/Ubuntu: `sudo apt install ./TerrainEngine-Linux.deb`. |
 
-**Make a release:** bump `version` in package.json, then
+These warnings appear because the app isn't code-signed with a paid developer certificate yet.
 
-```bash
-git tag v0.3.0
-git push origin v0.3.0
+## Making a new release
+
+GitHub builds and tests the apps every time you push to `main` (see the **Actions** tab; the installers are
+under the run's **Artifacts**). To publish a release:
+
+1. Bump `version` in `package.json` and push.
+2. Go to **Releases › Draft a new release**.
+3. Under **Choose a tag**, type the new version such as `v0.3.1` and pick **Create new tag**.
+4. Click **Publish release**. About 10 minutes later, the installers are attached to it.
+
+Before each build is published, GitHub runs the unit tests and tests the finished app on every system: start it,
+wait for the starter planet, check the background worker, fonts and 3D view, export GLB and OBJ, switch to a flat
+terrain, and take a screenshot (under the run's Artifacts).
+
+**Web version (one-time):** Settings › Pages › Source: GitHub Actions, then re-run the "Web app (GitHub Pages)"
+workflow. Until then that workflow skips the deploy with a note.
+
+## Running from source
+
+Needs Node 24.
+
+```
+npm install
+npm run dev              # the web app with hot reload
+npm run electron         # the desktop app
+npm run dist             # the installer for this system, into dist-app/
+npm test                 # unit tests
+npm run smoke            # headless check of the web build (needs Chrome)
+npx electron . --smoke-test   # the desktop self-test GitHub runs (after npm run build)
 ```
 
-The three builds run in parallel (about 10 minutes) and land in a **draft** release on the
-Releases page; check it and press Publish. Run by hand (Actions > Release > Run workflow), the
-builds are attached to the run as artifacts instead.
-
-| Platform | Files |
-|---|---|
-| macOS | `.dmg` and `.zip`, arm64 and x64 |
-| Windows | `-setup.exe` installer and `-portable.exe` |
-| Linux | `.AppImage` and `.tar.gz` |
-
-**GitHub Pages (one-time):** Settings > Pages > Source: GitHub Actions, then re-run the
-"Web app (GitHub Pages)" workflow. Until then that workflow skips the deploy with a note.
-
-### Signing
-
-The builds are not code-signed, so the first launch shows a warning:
-
-- **macOS:** "can't be opened because Apple cannot check it". Right-click the app > Open > Open,
-  or run `xattr -cr "/Applications/Terrain Engine.app"`.
-- **Windows:** SmartScreen "Windows protected your PC". More info > Run anyway.
-
-To sign later, add an Apple Developer ID certificate (`CSC_LINK`, `CSC_KEY_PASSWORD`, plus
-`APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID` for notarisation) and a Windows
-code-signing certificate as repository secrets, pass them to the Package step in `release.yml`,
-and remove `CSC_IDENTITY_AUTO_DISCOVERY: "false"`.
+Rebuild the NULLSTRIKE presets after changing courses: `npm run presets -- reference/nullstrike/levels.gd`.
 
 ## Layout
 
@@ -130,7 +111,8 @@ and remove `CSC_IDENTITY_AUTO_DISCOVERY: "false"`.
 | `src/core/jobs.ts`, `runner.ts`, `gen.worker.ts` | background generation and export |
 | `src/view/viewport.ts` | three.js viewport, gizmos, picking, dragging |
 | `src/main.ts`, `src/ui/`, `src/styles.css` | the app and Odd Pixel styling |
-| `electron/main.cjs` | desktop shell |
+| `electron/main.cjs` | desktop app: window, menus, save dialogs, self-test (`--smoke-test`) |
+| `.github/workflows/build.yml` | builds and tests the apps for Windows, Mac and Linux |
 | `reference/` | the original Maya scripts and NULLSTRIKE terrain files this app was ported from |
 | `CLAUDE.md` | project notes for Claude Code |
 

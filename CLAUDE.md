@@ -40,16 +40,19 @@ npm test             # vitest: generator, RTIN, planets, exports (28 tests)
 npm run build        # tsc + Vite -> dist/index.html (single self-contained file)
 npm run smoke        # headless Chrome run of dist/ with screenshots in smoke/ (needs Chrome)
 npm run electron     # desktop app
-npm run dist:linux   # or dist:mac / dist:win / dist -> release/
+npm run dist         # installer for this system -> dist-app/
 npm run presets -- reference/nullstrike/levels.gd   # rebuild src/core/presets.json
 npx tsx scripts/sample-exports.ts <dir>              # write sample GLB / OBJ files
 ```
 
 Repository: https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine (branch `main`).
-Releases: push a tag `vX.Y.Z` -> `.github/workflows/release.yml` builds macOS (arm64 + x64
-dmg/zip), Windows (nsis + portable) and Linux (AppImage + tar.gz) and attaches them to a
-**draft** GitHub release. Builds are unsigned (see README). `pages.yml` deploys the web app to
-GitHub Pages.
+Desktop builds (same setup as the owner's Odd Pixel Sound Engine): `.github/workflows/build.yml` builds
+Windows (NSIS installer), Mac (arm64 dmg, signed ad hoc) and Linux (AppImage + deb) on every push to `main`,
+then launches each packaged app with `--smoke-test` (see `runSmoke` in `electron/main.cjs`: starter planet,
+worker, fonts, WebGL, GLB/OBJ export, plane mode, screenshot) before uploading the installers as artifacts.
+A release made on GitHub (Releases > Draft a new release > new tag `vX.Y.Z`) gets the installers attached.
+Installers are named `TerrainEngine-Windows-Setup.exe`, `TerrainEngine-Mac.dmg`, `TerrainEngine-Linux.AppImage/.deb`.
+`pages.yml` deploys the web app to GitHub Pages (skips while Pages is off).
 
 ## Architecture
 
