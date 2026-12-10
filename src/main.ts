@@ -1,3 +1,4 @@
+import "./odd-pixel-ident.js"; // Odd Pixel startup ident: first, so it covers the page before anything else runs
 import "./styles.css";
 import sg500 from "@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url";
 import sg700 from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
@@ -798,12 +799,7 @@ viewport.applyTheme();
 renderAll();
 regen();
 
-const boot = document.getElementById("boot");
-if (boot) {
-  setTimeout(() => boot.classList.add("pop"), 350);
-  setTimeout(() => boot.classList.add("gone"), 900);
-  setTimeout(() => boot.remove(), 1300);
-}
+document.getElementById("boot")?.remove(); // the startup ident covers the page now
 
 // for debugging from the console
 /** The app's commands: used by the desktop menus (electron/main.cjs), its smoke test, and the console. */
