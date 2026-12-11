@@ -1,11 +1,11 @@
-# Terrain Engine
+# Orbis
 
 By **Odd Pixel**.
 
-[![Build desktop apps](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/build.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/actions/workflows/build.yml)
+[![Build desktop apps](https://github.com/LinkAnima/Odd_Pixel_Orbis/actions/workflows/build.yml/badge.svg)](https://github.com/LinkAnima/Odd_Pixel_Orbis/actions/workflows/build.yml)
 
-- **Desktop apps** (Windows, macOS, Linux): [Releases](https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/releases)
-- **Web version**: https://linkanima.github.io/Odd_Pixel_Terrain_Engine/ (once GitHub Pages is switched on)
+- **Desktop apps** (Windows, macOS, Linux): [Releases](https://github.com/LinkAnima/Odd_Pixel_Orbis/releases)
+- **Web version**: https://linkanima.github.io/Odd_Pixel_Orbis/ (once GitHub Pages is switched on)
 
 Generates terrain meshes for games. One TypeScript codebase that runs in the browser and as an
 Electron desktop app. Stages 1–3 of the plan: flat terrain, low-poly meshes and planets.
@@ -55,9 +55,9 @@ Download it from the [Releases](../../releases) page:
 
 | System | File | First launch |
 |---|---|---|
-| Windows | `TerrainEngine-Windows-Setup.exe` | If Windows says it "protected your PC", click **More info › Run anyway**, then follow the installer. |
-| Mac (Apple silicon) | `TerrainEngine-Mac.dmg` | Open it and drag the app to Applications. The first time, macOS blocks it: open **System Settings › Privacy & Security** and click **Open Anyway**. |
-| Linux | `TerrainEngine-Linux.AppImage` or `.deb` | AppImage: make it executable (`chmod +x`) and run it. Debian/Ubuntu: `sudo apt install ./TerrainEngine-Linux.deb`. |
+| Windows | `Orbis-Windows-Setup.exe` | If Windows says it "protected your PC", click **More info › Run anyway**, then follow the installer. |
+| Mac (Apple silicon) | `Orbis-Mac.dmg` | Open it and drag the app to Applications. The first time, macOS blocks it: open **System Settings › Privacy & Security** and click **Open Anyway**. |
+| Linux | `Orbis-Linux.AppImage` or `.deb` | AppImage: make it executable (`chmod +x`) and run it. Debian/Ubuntu: `sudo apt install ./Orbis-Linux.deb`. |
 
 These warnings appear because the app isn't code-signed with a paid developer certificate yet.
 

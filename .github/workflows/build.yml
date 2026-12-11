@@ -55,7 +55,7 @@ jobs:
           TE_SMOKE_OUT: ${{ runner.temp }}\smoke.json
           TE_SMOKE_SHOT: ${{ github.workspace }}\screenshot-Windows.png
         run: |
-          $p = Start-Process -FilePath "dist-app\win-unpacked\Terrain Engine.exe" -ArgumentList "--smoke-test" -Wait -PassThru
+          $p = Start-Process -FilePath "dist-app\win-unpacked\Orbis.exe" -ArgumentList "--smoke-test" -Wait -PassThru
           $r = (Get-Content $env:TE_SMOKE_OUT -Raw -ErrorAction SilentlyContinue) -replace "\s+", " "
           if ($p.ExitCode -ne 0) { Write-Output "::error title=Self-test (Windows)::$r"; exit 1 }
           Write-Output "::notice title=Self-test (Windows)::$r"
@@ -67,7 +67,7 @@ jobs:
           TE_SMOKE_SHOT: ${{ github.workspace }}/screenshot-Mac.png
         run: |
           code=0
-          "dist-app/mac-arm64/Terrain Engine.app/Contents/MacOS/Terrain Engine" --smoke-test || code=$?
+          "dist-app/mac-arm64/Orbis.app/Contents/MacOS/Orbis" --smoke-test || code=$?
           r=$(tr -s ' \n' ' ' < "$TE_SMOKE_OUT" 2>/dev/null || echo "no report")
           if [ $code -ne 0 ]; then echo "::error title=Self-test (Mac)::$r"; exit 1; fi
           echo "::notice title=Self-test (Mac)::$r"
@@ -80,7 +80,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null
           code=0
-          xvfb-run -a -s "-screen 0 1600x1000x24" dist-app/linux-unpacked/terrain-engine --no-sandbox --smoke-test || code=$?
+          xvfb-run -a -s "-screen 0 1600x1000x24" dist-app/linux-unpacked/orbis --no-sandbox --smoke-test || code=$?
           r=$(tr -s ' \n' ' ' < "$TE_SMOKE_OUT" 2>/dev/null || echo "no report")
           if [ $code -ne 0 ]; then echo "::error title=Self-test (Linux)::$r"; exit 1; fi
           echo "::notice title=Self-test (Linux)::$r"
@@ -89,14 +89,14 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          for f in dist-app/TerrainEngine-*; do
+          for f in dist-app/Orbis-*; do
             case "$f" in *.blockmap|*.yml|*.yaml) ;; *) cp "$f" out/ ;; esac
           done
           ls -la out
 
       - uses: actions/upload-artifact@v7
         with:
-          name: TerrainEngine-${{ matrix.label }}
+          name: Orbis-${{ matrix.label }}
           path: out/*
           if-no-files-found: error
 
@@ -115,7 +115,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: out
-          pattern: TerrainEngine-*
+          pattern: Orbis-*
           merge-multiple: true
       - uses: softprops/action-gh-release@v3
         with:

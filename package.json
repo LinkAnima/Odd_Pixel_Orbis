@@ -1,17 +1,17 @@
 {
-  "name": "terrain-engine",
-  "productName": "Terrain Engine",
+  "name": "orbis",
+  "productName": "Orbis",
   "version": "0.3.0",
   "description": "Terrain and planet generator for games: low-poly meshes from noise, features and real-world heightmaps. Web + desktop.",
   "author": "Odd Pixel",
   "license": "UNLICENSED",
-  "homepage": "https://linkanima.github.io/Odd_Pixel_Terrain_Engine/",
+  "homepage": "https://linkanima.github.io/Odd_Pixel_Orbis/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine.git"
+    "url": "git+https://github.com/LinkAnima/Odd_Pixel_Orbis.git"
   },
   "bugs": {
-    "url": "https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine/issues"
+    "url": "https://github.com/LinkAnima/Odd_Pixel_Orbis/issues"
   },
   "private": true,
   "type": "module",
@@ -48,8 +48,8 @@
     "vitest": "^5.1.2"
   },
   "build": {
-    "appId": "games.oddpixel.terrainengine",
-    "productName": "Terrain Engine",
+    "appId": "games.oddpixel.orbis",
+    "productName": "Orbis",
     "copyright": "Odd Pixel",
     "directories": {
       "output": "dist-app",
@@ -80,8 +80,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Terrain Engine",
-      "artifactName": "TerrainEngine-Windows-Setup.${ext}"
+      "shortcutName": "Orbis",
+      "artifactName": "Orbis-Windows-Setup.${ext}"
     },
     "mac": {
       "target": [
@@ -97,11 +97,11 @@
       "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "TerrainEngine-Mac.${ext}"
+      "artifactName": "Orbis-Mac.${ext}"
     },
     "dmg": {
-      "title": "Terrain Engine",
-      "artifactName": "TerrainEngine-Mac.${ext}"
+      "title": "Orbis",
+      "artifactName": "Orbis-Mac.${ext}"
     },
     "linux": {
       "target": [
@@ -123,8 +123,8 @@
       "maintainer": "Odd Pixel",
       "synopsis": "Terrain and planet generator for games",
       "syncDesktopName": true,
-      "artifactName": "TerrainEngine-Linux.${ext}"
+      "artifactName": "Orbis-Linux.${ext}"
     }
   },
-  "desktopName": "terrain-engine.desktop"
+  "desktopName": "orbis.desktop"
 }

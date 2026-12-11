@@ -43,7 +43,7 @@ export interface ExportSettings {
 import type { MeshSettings } from "./lowpoly";
 
 export interface Project {
-  app: "terrain-engine" | "odd-pixel-terrain-engine";   // the second: projects saved before the rename
+  app: "orbis" | "terrain-engine" | "odd-pixel-terrain-engine";   // the last two: projects saved under earlier names
   version: 1;
   mode: "plane" | "planet";
   plane: PlaneSettings;

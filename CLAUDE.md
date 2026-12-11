@@ -1,7 +1,7 @@
-# Terrain Engine: notes for Claude
+# Orbis: notes for Claude
 
-**Terrain Engine** is the product name; **Odd Pixel** is the team behind it (the owner's games
-studio): say "Terrain Engine" for the app, credit Odd Pixel as the maker ("by Odd Pixel").
+**Orbis** is the product name; **Odd Pixel** is the team behind it (the owner's games
+studio): say "Orbis" for the app, credit Odd Pixel as the maker ("by Odd Pixel").
 
 Terrain and planet generator for games. One TypeScript
 codebase that runs in the browser and as an Electron desktop app. It merges three of the owner's
@@ -45,13 +45,13 @@ npm run presets -- reference/nullstrike/levels.gd   # rebuild src/core/presets.j
 npx tsx scripts/sample-exports.ts <dir>              # write sample GLB / OBJ files
 ```
 
-Repository: https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine (branch `main`).
+Repository: https://github.com/LinkAnima/Odd_Pixel_Orbis (branch `main`).
 Desktop builds (same setup as the owner's Odd Pixel Sound Engine): `.github/workflows/build.yml` builds
 Windows (NSIS installer), Mac (arm64 dmg, signed ad hoc) and Linux (AppImage + deb) on every push to `main`,
 then launches each packaged app with `--smoke-test` (see `runSmoke` in `electron/main.cjs`: starter planet,
 worker, fonts, WebGL, GLB/OBJ export, plane mode, screenshot) before uploading the installers as artifacts.
 A release made on GitHub (Releases > Draft a new release > new tag `vX.Y.Z`) gets the installers attached.
-Installers are named `TerrainEngine-Windows-Setup.exe`, `TerrainEngine-Mac.dmg`, `TerrainEngine-Linux.AppImage/.deb`.
+Installers are named `Orbis-Windows-Setup.exe`, `Orbis-Mac.dmg`, `Orbis-Linux.AppImage/.deb`.
 `pages.yml` deploys the web app to GitHub Pages (skips while Pages is off).
 
 ## Architecture
@@ -99,8 +99,8 @@ All runtime libraries are bundled into `dist/index.html`, so `dependencies` is e
 - **Hosted as a claude.ai artifact**, `<a download>` is blocked; `src/ui/dom.ts` uses the page's
   `downloads` capability when present and zips non-allowlisted types (.glb/.obj). Elsewhere it is
   a normal download (Electron shows a save dialog).
-- Projects save as `.opterrain.json` (`Project` in `src/core/types.ts`; `app` is "terrain-engine",
-  older files say "odd-pixel-terrain-engine" and still open); the last session is
+- Projects save as `.opterrain.json` (`Project` in `src/core/types.ts`; `app` is "orbis",
+  older files say "terrain-engine" or "odd-pixel-terrain-engine" and still open); the last session is
   restored from localStorage (wrapped in try/catch).
 
 ## Status

@@ -1,4 +1,4 @@
-// Terrain Engine (by Odd Pixel) — desktop app (Electron).
+// Orbis (by Odd Pixel) — desktop app (Electron).
 // The window shows the same single-file app as the web version (dist/index.html), with the same Chromium on
 // every system. Generation and export run in the page's background worker; files are saved through the
 // system's save dialog.
@@ -6,8 +6,8 @@ const { app, BrowserWindow, Menu, shell, session } = require("electron");
 const path = require("path");
 const fs = require("fs");
 
-const APP = "Terrain Engine";
-const HOME = "https://github.com/LinkAnima/Odd_Pixel_Terrain_Engine";
+const APP = "Orbis";
+const HOME = "https://github.com/LinkAnima/Odd_Pixel_Orbis";
 const SMOKE = process.argv.includes("--smoke-test"); // used by the GitHub build: start, check, quit
 const IS_MAC = process.platform === "darwin";
 const PAGE = path.join(__dirname, "..", "dist", "index.html");
