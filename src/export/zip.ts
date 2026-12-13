@@ -10,10 +10,43 @@ const CRC_TABLE = (() => {
   return t;
 })();
 
-function crc32(data: Uint8Array): number {
-  let c = 0xffffffff;
+export function crc32(data: Uint8Array, start = 0xffffffff): number {
+  let c = start;
   for (let i = 0; i < data.length; i++) c = CRC_TABLE[(c ^ data[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
+}
+
+/** zlib stream (RFC 1950): CompressionStream when available, else stored blocks. PNG and EXR use it. */
+export async function zlib(data: Uint8Array): Promise<Uint8Array> {
+  if (typeof CompressionStream !== "undefined") {
+    try {
+      const out = new Blob([data as BlobPart]).stream().pipeThrough(new CompressionStream("deflate"));
+      return new Uint8Array(await new Response(out).arrayBuffer());
+    } catch { /* fall through */ }
+  }
+  return zlibStored(data);
+}
+
+export function zlibStored(data: Uint8Array): Uint8Array {
+  const nBlocks = Math.max(1, Math.ceil(data.length / 65535));
+  const out = new Uint8Array(2 + nBlocks * 5 + data.length + 4);
+  out[0] = 0x78; out[1] = 0x01;
+  let o = 2;
+  for (let b = 0; b < nBlocks; b++) {
+    const s = b * 65535, len = Math.min(65535, data.length - s);
+    out[o] = b === nBlocks - 1 ? 1 : 0;
+    out[o + 1] = len & 255; out[o + 2] = len >> 8; out[o + 3] = ~len & 255; out[o + 4] = (~len >> 8) & 255;
+    out.set(data.subarray(s, s + len), o + 5);
+    o += 5 + len;
+  }
+  let a = 1, c = 0;
+  for (let i = 0; i < data.length;) {
+    const end = Math.min(data.length, i + 5552);
+    for (; i < end; i++) { a += data[i]; c += a; }
+    a %= 65521; c %= 65521;
+  }
+  new DataView(out.buffer).setUint32(o, ((c << 16) | a) >>> 0);
+  return out;
 }
 
 async function deflateRaw(data: Uint8Array): Promise<Uint8Array | null> {

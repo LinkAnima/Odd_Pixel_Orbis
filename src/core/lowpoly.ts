@@ -20,12 +20,17 @@ export interface MeshSettings {
   edgeDepth: number;         // metres
   collisionError: number;    // > 0 adds <name>_colonly
   splitFaces: boolean;       // planets: one object per cube face instead of one mesh
+  planetUv: "atlas" | "faces"; // planets: 3x2 atlas UVs, or 0..1 per face (implies split faces)
 }
+
+/** Planet UVs keep this gutter (fraction of a face cell) on every side, so filtering and mipmaps
+ *  never pick up the next cell. The texture baker fills it from the neighbouring face. */
+export const PLANET_UV_MARGIN = 1 / 64;
 
 export const DEFAULT_MESH: MeshSettings = {
   mode: "lowpoly", detail: "error", maxError: 2, targetTris: 20000, chunks: 1, perChunkUv: false,
   lodCount: 1, lodFactor: 2, edgeStep: 0, edges: "none", edgeDepth: 10, collisionError: 0,
-  splitFaces: false,
+  splitFaces: false, planetUv: "atlas",
 };
 
 export interface Piece {
@@ -37,6 +42,7 @@ export interface Piece {
   uvs: Float32Array;
   faces: Uint32Array;        // CCW seen from outside
   terrainFaces: number;      // faces before this index are ground; after are walls / base (always hard)
+  face?: number;             // planets: the cube face (when faces are separate pieces)
 }
 
 export interface PieceSet {
@@ -338,8 +344,9 @@ function facePositions(pf: PlanetField, f: number): Float64Array {
   return pos;
 }
 
-/** One face's triangles -> compact mesh with 3x2 atlas UVs, faces turned outwards. */
-function faceMesh(tris: Uint32Array, pos3: Float64Array, f: number, res: number): Base {
+/** One face's triangles -> compact mesh with atlas (3x2 cells) or per-face UVs, each inset by
+ *  PLANET_UV_MARGIN, faces turned outwards. */
+function faceMesh(tris: Uint32Array, pos3: Float64Array, f: number, res: number, atlas: boolean): Base {
   const G = res + 1;
   const remap = new Int32Array(G * G).fill(-1);
   const order: number[] = [];
@@ -347,13 +354,15 @@ function faceMesh(tris: Uint32Array, pos3: Float64Array, f: number, res: number)
   const n = order.length;
   const positions = new Float64Array(n * 3), uvs = new Float64Array(n * 2);
   const gx = new Int32Array(n), gy = new Int32Array(n);
-  const col = f % 3, row = Math.floor(f / 3);
+  const col = atlas ? f % 3 : 0, row = atlas ? Math.floor(f / 3) : 0;
+  const cw = atlas ? 3 : 1, ch = atlas ? 2 : 1;
+  const m = PLANET_UV_MARGIN, span = 1 - 2 * m;
   order.forEach((k, v) => {
     const x = k % G, y = (k - x) / G;
     gx[v] = x; gy[v] = y;
     positions.set(pos3.subarray(k * 3, k * 3 + 3), v * 3);
-    uvs[v * 2] = (col + x / res) / 3;
-    uvs[v * 2 + 1] = 1 - (row + y / res) / 2;
+    uvs[v * 2] = (col + m + (x / res) * span) / cw;
+    uvs[v * 2 + 1] = 1 - (row + m + (y / res) * span) / ch;
   });
   const faces = new Uint32Array(tris.length);
   for (let t = 0; t < tris.length; t += 3) {
@@ -384,9 +393,9 @@ function mergeBases(parts: Base[]): Base {
   return out;
 }
 
-const toPiece = (b: Base, name: string, kind: Piece["kind"], lod: number, ij: [number, number]): Piece => ({
+const toPiece = (b: Base, name: string, kind: Piece["kind"], lod: number, ij: [number, number], face?: number): Piece => ({
   name, kind, lod, ij, positions: Float32Array.from(b.positions), uvs: Float32Array.from(b.uvs),
-  faces: b.faces, terrainFaces: b.faces.length / 3,
+  faces: b.faces, terrainFaces: b.faces.length / 3, ...(face === undefined ? {} : { face }),
 });
 
 /** Per-face errors with the seams shared: a vertex on an edge between faces gets the larger of
@@ -437,6 +446,7 @@ export function buildPlanetPieces(pf: PlanetField, s: MeshSettings, name: string
   const chunks = Math.max(1, Math.min(s.chunks | 0, res >> 2));
   const step = Math.max(0, s.edgeStep | 0);
   const grid = s.mode === "grid";
+  const atlas = s.planetUv !== "faces";
   const pos = Array.from({ length: 6 }, (_, f) => facePositions(pf, f));
   const heightsOf = (f: number) => pf.heights.subarray(f * G * G, (f + 1) * G * G);
   const errs = grid ? [] : syncedErrors(`${key}|p|${chunks}|${step}`, pf, pos, (f) => rtinErrors(heightsOf(f), G, chunks, step, pos[f]));
@@ -462,17 +472,17 @@ export function buildPlanetPieces(pf: PlanetField, s: MeshSettings, name: string
   const lodTriangles: number[] = [];
 
   lodErrors.forEach((err, lod) => {
-    const faces = pos.map((p3, f) => faceMesh(rtinTriangles(grid ? full : errs[f], G, grid ? -1 : err), p3, f, res));
+    const faces = pos.map((p3, f) => faceMesh(rtinTriangles(grid ? full : errs[f], G, grid ? -1 : err), p3, f, res, atlas));
     lodTriangles.push(faces.reduce((a, b) => a + b.faces.length / 3, 0));
     const suffix = lods > 1 ? `_LOD${lod}` : "";
     if (chunks > 1) {
       faces.forEach((fm, f) => {
         for (const c of splitChunks(fm, chunks, res, false)) {
-          pieces.push(toPiece(c, `${name}_${FACES[f].name}_c${c.ij[0]}_${c.ij[1]}${suffix}`, "terrain", lod, c.ij));
+          pieces.push(toPiece(c, `${name}_${FACES[f].name}_c${c.ij[0]}_${c.ij[1]}${suffix}`, "terrain", lod, c.ij, f));
         }
       });
-    } else if (s.splitFaces) {
-      faces.forEach((fm, f) => pieces.push(toPiece(fm, `${name}_${FACES[f].name}${suffix}`, "terrain", lod, [f, 0])));
+    } else if (s.splitFaces || !atlas) {
+      faces.forEach((fm, f) => pieces.push(toPiece(fm, `${name}_${FACES[f].name}${suffix}`, "terrain", lod, [f, 0], f)));
     } else {
       pieces.push(toPiece(mergeBases(faces), name + suffix, "terrain", lod, [0, 0]));
     }
@@ -481,7 +491,7 @@ export function buildPlanetPieces(pf: PlanetField, s: MeshSettings, name: string
   let collisionTriangles = 0;
   if (s.collisionError > 0) {
     const ces = syncedErrors(`${key}|pc`, pf, pos, (f) => rtinErrors(heightsOf(f), G, 1, 0, pos[f]));
-    const cfaces = pos.map((p3, f) => faceMesh(rtinTriangles(ces[f], G, s.collisionError), p3, f, res));
+    const cfaces = pos.map((p3, f) => faceMesh(rtinTriangles(ces[f], G, s.collisionError), p3, f, res, true));
     const m = mergeBases(cfaces);
     collisionTriangles = m.faces.length / 3;
     pieces.push(toPiece(m, name + "_colonly", "collision", 0, [0, 0]));

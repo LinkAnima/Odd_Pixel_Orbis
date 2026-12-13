@@ -159,6 +159,9 @@ async function runSmoke() {
       return { grotesk: n("Space Grotesk") > 0, mono: n("JetBrains Mono") > 0 }; })`);
     r.export_glb_bytes = await js(`${T}.exportBytes("glb")`);
     r.export_obj_bytes = await js(`${T}.exportBytes("obj")`);
+    // texture maps (PNG / EXR writers, compression in the worker), at a small size to stay quick
+    r.texture_zip_bytes = await js(`(() => { const t = ${T}.project.export.textures, s = t.size; t.size = 128;
+      return ${T}.textureBytes().finally(() => { t.size = s; }); })()`);
     if (process.env.TE_SMOKE_SHOT) {
       win.setSize(1600, 980);
       await new Promise((res) => setTimeout(res, 1500));
@@ -171,7 +174,7 @@ async function runSmoke() {
     // WebGL is reported, not required: some build machines (VMs without a GPU) can't provide it, and the app
     // keeps working without it (the 3D view shows a message instead)
     r.ok = !!(r.planet_ready && r.planet.triangles > 0 && r.worker && r.fonts.grotesk && r.fonts.mono &&
-      r.export_glb_bytes > 0 && r.export_obj_bytes > 0 && r.plane_ready && r.plane.triangles > 0);
+      r.export_glb_bytes > 0 && r.export_obj_bytes > 0 && r.texture_zip_bytes > 0 && r.plane_ready && r.plane.triangles > 0);
   } catch (e) { r.error = String(e && e.message || e); }
   // page errors help explain a failure
   try { r.page_errors = await js("(window.__errors || []).slice(0, 5)"); } catch (e) {}

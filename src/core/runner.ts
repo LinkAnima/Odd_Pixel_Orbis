@@ -1,7 +1,7 @@
 // Runs jobs in a background worker; falls back to the main thread if workers are blocked.
 
 import GenWorker from "./gen.worker?worker&inline";
-import { runJob, type Job, type JobResult } from "./jobs";
+import { runJobAsync, type Job, type JobResult } from "./jobs";
 
 type Pending = { job: Job; resolve: (r: JobResult) => void; reject: (e: Error) => void; progress?: (k: number) => void };
 
@@ -39,10 +39,7 @@ export class Runner {
     const waiting = [...this.pending.values()];
     this.pending.clear();
     for (const p of waiting) {
-      try {
-        const r = runJob(p.job, p.progress);
-        if (r.kind === "error") p.reject(new Error(r.message)); else p.resolve(r);
-      } catch (e) { p.reject(e as Error); }
+      runJobAsync(p.job, p.progress).then((r) => (r.kind === "error" ? p.reject(new Error(r.message)) : p.resolve(r)), (e) => p.reject(e as Error));
     }
   }
 
@@ -52,8 +49,11 @@ export class Runner {
   mesh(job: Omit<Extract<Job, { kind: "mesh" }>, "id" | "kind">) {
     return this.run({ ...job, kind: "mesh" }) as Promise<Extract<JobResult, { kind: "mesh" }>>;
   }
-  export(job: Omit<Extract<Job, { kind: "export" }>, "id" | "kind">) {
-    return this.run({ ...job, kind: "export" }) as Promise<Extract<JobResult, { kind: "export" }>>;
+  export(job: Omit<Extract<Job, { kind: "export" }>, "id" | "kind">, progress?: (k: number) => void) {
+    return this.run({ ...job, kind: "export" }, progress) as Promise<Extract<JobResult, { kind: "export" }>>;
+  }
+  textures(job: Omit<Extract<Job, { kind: "textures" }>, "id" | "kind">, progress?: (k: number) => void) {
+    return this.run({ ...job, kind: "textures" }, progress) as Promise<Extract<JobResult, { kind: "export" }>>;
   }
 
   private run(job: { kind: Job["kind"] }, progress?: (k: number) => void): Promise<JobResult> {
@@ -66,10 +66,7 @@ export class Runner {
         return;
       }
       setTimeout(() => {
-        try {
-          const r = runJob(full, progress);
-          if (r.kind === "error") reject(new Error(r.message)); else resolve(r);
-        } catch (e) { reject(e as Error); }
+        runJobAsync(full, progress).then((r) => (r.kind === "error" ? reject(new Error(r.message)) : resolve(r)), reject);
       }, 0);
     });
   }

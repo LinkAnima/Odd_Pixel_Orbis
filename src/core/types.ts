@@ -38,6 +38,22 @@ export interface ExportSettings {
   units: "m" | "cm";
   shading: "faceted" | "smooth";
   barycentric: boolean;
+  textures?: TextureSettings;   // missing in older projects: DEFAULT_TEXTURES
+}
+
+export interface TextureSettings {
+  size: number;            // plane: image side (px); planet: one face cell (the atlas is 3 x 2 cells)
+  normalGL: boolean;       // OpenGL (Y+): Godot, glTF, Blender, Maya
+  normalDX: boolean;       // DirectX (Y-)
+  normal16: boolean;       // 16-bit PNG normal maps
+  strength: number;        // normal map strength
+  height: boolean;         // 32-bit EXR, metres
+  masks: boolean;          // RGBA: slope, curvature, height, AO
+  aoRadius: number;        // metres, 0 = auto
+  cavity: boolean;
+  cavityRadius: number;    // metres, 0 = auto
+  flow: boolean;
+  embedNormal: boolean;    // GLB: material with the normal map
 }
 
 import type { MeshSettings } from "./lowpoly";

@@ -9,7 +9,8 @@ import presetsJson from "./core/presets.json";
 import { FEATURE_DEF, FEATURE_DEFS, NOISE_FIELDS, newFeature, type FieldDef } from "./core/schema";
 import type { Course } from "./core/levels-gd";
 import { NULLSTRIKE_RES, NULLSTRIKE_WORLD_SIZE, parseLevelsGd, toGdLiteral } from "./core/levels-gd";
-import type { Feature, FeatureType, GenSettings, Project, Vec2 } from "./core/types";
+import type { Feature, FeatureType, GenSettings, Project, TextureSettings, Vec2 } from "./core/types";
+import { DEFAULT_TEXTURES } from "./core/textures";
 import { Runner } from "./core/runner";
 import { PLANET_PRESETS } from "./core/planet-presets";
 import { PLANET_FEATURE_DEF, PLANET_FEATURE_DEFS, newPlanetFeature, planetNoiseFor } from "./core/schema";
@@ -49,7 +50,7 @@ function defaultProject(): Project {
         { type: "peak", centre: [800, -700], radius: 700, height: 420, sharp: 1.6 },
       ],
     },
-    export: { name: "terrain", format: "glb", units: "m", shading: "faceted", barycentric: false },
+    export: { name: "terrain", format: "glb", units: "m", shading: "faceted", barycentric: false, textures: { ...DEFAULT_TEXTURES } },
     mesh: { ...DEFAULT_MESH },
   };
 }
@@ -72,7 +73,7 @@ let pickMode: null | { kind: "field"; feature: number; key: string } | { kind: "
 function sanitize(p: Project | null): Project | null {
   if (!p || !["orbis", "terrain-engine", "odd-pixel-terrain-engine"].includes(p.app) || !p.plane || !p.gen) return null;
   const d = defaultProject();
-  return { ...d, ...p, app: "orbis", plane: { ...d.plane, ...p.plane }, export: { ...d.export, ...p.export }, mesh: { ...d.mesh, ...p.mesh },
+  return { ...d, ...p, app: "orbis", plane: { ...d.plane, ...p.plane }, export: { ...d.export, ...p.export, textures: { ...DEFAULT_TEXTURES, ...p.export?.textures } }, mesh: { ...d.mesh, ...p.mesh },
     gen: { ...p.gen, features: p.gen.features ?? [] }, mode: p.mode === "planet" ? "planet" : "plane",
     planet: { ...d.planet, ...p.planet }, planetGen: p.planetGen ? { ...p.planetGen, features: p.planetGen.features ?? [] } : d.planetGen };
 }
@@ -511,7 +512,7 @@ function estimate() {
     tris += f;
     const vv = e.format === "obj" ? v : e.shading === "smooth" ? v + hard * 3 : f * 3;
     verts += vv;
-    if (e.format === "glb") bytes += vv * (32 + (e.barycentric && e.shading === "faceted" ? 12 : 0)) + (e.shading === "smooth" ? f * 12 : 0);
+    if (e.format === "glb") bytes += vv * (48 + (e.barycentric && e.shading === "faceted" ? 12 : 0)) + (e.shading === "smooth" ? f * 12 : 0);
     else bytes += v * 52 + f * (e.shading === "smooth" ? 44 : 80) + (e.shading === "smooth" ? v * 30 : 0);
   }
   return { tris, verts, bytes };
@@ -569,8 +570,9 @@ function meshSection(): HTMLElement {
       m.detail === "error" ? row("Max error", num("maxError", 0.1, 0.001), "m") : row("Target", num("targetTris", 1000, 2), "tris"),
       row("Chunks per face", h("select", { onchange: (e: Event) => set("chunks", Number((e.target as HTMLSelectElement).value)) },
         ...[1, 2, 4, 8].filter((n) => n <= res / 4).map((n) => h("option", { value: String(n), selected: n === Math.min(m.chunks, 8) }, String(n))))),
-      m.chunks <= 1 ? row("Split faces", h("input", { type: "checkbox", checked: m.splitFaces,
+      m.chunks <= 1 && m.planetUv !== "faces" ? row("Split faces", h("input", { type: "checkbox", checked: m.splitFaces,
         onchange: (e: Event) => set("splitFaces", (e.target as HTMLInputElement).checked, false) })) : null,
+      row("UV layout", seg<"atlas" | "faces">([["atlas", "Atlas 3×2"], ["faces", "Per face"]], m.planetUv, (v) => set("planetUv", v))),
       row("LOD levels", num("lodCount", 1, 1)),
       m.lodCount > 1 ? row("LOD error ×", num("lodFactor", 0.5, 1)) : null,
       row("Lock edges", num("edgeStep", 1, 0), "cells"),
@@ -628,12 +630,63 @@ function renderRight() {
         : null,
       h("p", { class: "hint" }, e.units === "m" ? "Metres for Godot. Y up." : "Centimetres for Maya. Y up."),
     ),
+    textureSection(),
     h("section", null, label("Output"), statsEl, warnEl),
     h("section", null, h("button", { class: "primary", onclick: doExport }, `Export ${e.format.toUpperCase()}`),
       h("p", { class: "hint" }, "FBX export arrives in a later stage.")),
     h("div", { class: "foot" }, h("span", null, "V 0.3"), h("span", null, "50² + 1")),
   );
   updateStats();
+}
+
+function textureSection(): HTMLElement {
+  const t = (project.export.textures ??= { ...DEFAULT_TEXTURES });
+  const planet = isPlanetMode();
+  const row = (text: string, ctl: HTMLElement, unit?: string, title?: string) =>
+    h("div", { class: "row" }, h("span", { title }, text, unit ? h("small", null, unit) : null), ctl);
+  const check = (k: keyof TextureSettings, text: string, title?: string) => row(text, h("input", { type: "checkbox", checked: Boolean(t[k]),
+    onchange: (ev: Event) => { (t as unknown as Record<string, boolean>)[k] = (ev.target as HTMLInputElement).checked; commit(); renderRight(); } }), undefined, title);
+  const num = (k: keyof TextureSettings, step: number) => numInput(Number(t[k]), step, (v) => { if (v >= 0) (t as unknown as Record<string, number>)[k] = v; });
+  const sizes = planet ? [256, 512, 1024, 2048] : [256, 512, 1024, 2048, 4096];
+  const C = t.size;
+  return h("section", null, label("Textures"),
+    row(planet ? "Face size" : "Size", h("select", { onchange: (e: Event) => { t.size = Number((e.target as HTMLSelectElement).value); commit(); renderRight(); } },
+      ...sizes.map((n) => h("option", { value: String(n), selected: n === C }, String(n)))), "px"),
+    check("normalGL", "Normal GL", "OpenGL (Y+): Godot, glTF, Blender, Maya"),
+    check("normalDX", "Normal DX", "DirectX (Y-): Unreal, 3ds Max"),
+    t.normalGL || t.normalDX ? check("normal16", "16-bit normals") : null,
+    t.normalGL || t.normalDX ? row("Strength", num("strength", 0.1)) : null,
+    check("height", "Height EXR", "32-bit float, metres"),
+    check("masks", "Masks", "RGBA: slope, curvature, height, ambient occlusion"),
+    t.masks ? row("AO radius", num("aoRadius", 5), "m · 0 auto") : null,
+    check("cavity", "Cavity"),
+    t.cavity ? row("Cavity radius", num("cavityRadius", 0.5), "m · 0 auto") : null,
+    check("flow", "Flow"),
+    project.export.format === "glb" ? check("embedNormal", "Normal in GLB", "Bakes the normal map into the GLB's material") : null,
+    h("button", { class: "tex-export", onclick: doTextures }, "Export textures"),
+    h("p", { class: "hint" }, planet
+      ? (project.mesh.planetUv === "faces"
+        ? `Six image sets of ${C} × ${C} px, one per face, matched to the LOD0 mesh.`
+        : `One ${3 * C} × ${2 * C} px atlas per map (3 × 2 face cells), matched to the LOD0 mesh.`) + " Gutters are filled from the neighbouring face."
+      : project.mesh.mode === "lowpoly" && project.mesh.chunks > 1 && project.mesh.perChunkUv
+        ? `One image set per chunk, ${C} × ${C} px, matched to the LOD0 mesh.`
+        : `${C} × ${C} px, matched to the LOD0 mesh. Top of the image is north.`),
+  );
+}
+
+async function doTextures() {
+  if (!hf) return;
+  const btn = right.querySelector<HTMLButtonElement>("button.tex-export");
+  if (btn) { btn.disabled = true; btn.textContent = "Baking…"; }
+  try {
+    const r = await runner.textures({ hf, mesh: { ...project.mesh }, settings: structuredClone(project.export), key: heightsKey() },
+      (k) => { if (btn) btn.textContent = `Baking… ${Math.round(k * 100)}%`; });
+    if (await download(r.parts as BlobPart[], r.mime, r.filename)) toast(`Exported ${r.filename} · ${r.pieces} map${r.pieces > 1 ? "s" : ""}`);
+  } catch (e) {
+    toast("Texture export failed: " + (e as Error).message);
+  } finally {
+    renderRight();
+  }
 }
 
 function renderAll() { renderHeader(); renderLeft(); renderRight(); renderVtools(); }
@@ -665,7 +718,8 @@ async function doExport() {
   const btn = right.querySelector<HTMLButtonElement>("button.primary");
   if (btn) { btn.disabled = true; btn.textContent = "Exporting…"; }
   try {
-    const r = await runner.export({ hf, mesh: { ...project.mesh }, settings: { ...project.export }, key: heightsKey() });
+    const r = await runner.export({ hf, mesh: { ...project.mesh }, settings: structuredClone(project.export), key: heightsKey() },
+      (k) => { if (btn) btn.textContent = `Baking… ${Math.round(k * 100)}%`; });
     if (await download(r.parts as BlobPart[], r.mime, r.filename)) toast(`Exported ${r.filename} · ${fmt(r.triangles)} triangles · ${r.pieces} piece${r.pieces > 1 ? "s" : ""}`);
   } catch (e) {
     toast("Export failed: " + (e as Error).message);
@@ -824,7 +878,13 @@ Object.assign(window, { oddpixel: {
   /** Builds the current export in memory (no download) and returns its size in bytes. */
   async exportBytes(format: "glb" | "obj" = "glb") {
     if (!hf) return 0;
-    const r = await runner.export({ hf, mesh: { ...project.mesh }, settings: { ...project.export, format }, key: heightsKey() });
+    const r = await runner.export({ hf, mesh: { ...project.mesh }, settings: { ...structuredClone(project.export), format }, key: heightsKey() });
+    return r.parts.reduce((a, p) => a + (typeof p === "string" ? p.length : p.byteLength), 0);
+  },
+  /** Bakes the texture ZIP in memory (no download) and returns its size in bytes. */
+  async textureBytes() {
+    if (!hf) return 0;
+    const r = await runner.textures({ hf, mesh: { ...project.mesh }, settings: structuredClone(project.export), key: heightsKey() });
     return r.parts.reduce((a, p) => a + (typeof p === "string" ? p.length : p.byteLength), 0);
   },
 } });

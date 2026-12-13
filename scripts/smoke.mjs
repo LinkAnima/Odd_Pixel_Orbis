@@ -33,6 +33,10 @@ const stats = () => page.evaluate(() => document.querySelector(".stats")?.innerT
 
 await wait(3000);
 console.log("planet:", await stats());
+console.log("planet textures (128 px cells):", await page.evaluate(async () => {
+  const T = window.oddpixel, t = T.project.export.textures, s = t.size; t.size = 128;
+  try { return await T.textureBytes(); } finally { t.size = s; }
+}), "bytes");
 await page.screenshot({ path: "smoke/planet.png" });
 await page.evaluate(() => [...document.querySelectorAll("header .seg button")].find((b) => b.textContent === "Plane").click());
 await wait(3000);

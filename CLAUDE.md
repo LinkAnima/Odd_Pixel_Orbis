@@ -36,13 +36,13 @@ projects. Decisions the owner made:
 ```bash
 npm install
 npm run dev          # Vite dev server
-npm test             # vitest: generator, RTIN, planets, exports (28 tests)
+npm test             # vitest: generator, RTIN, planets, exports, texture maps (39 tests)
 npm run build        # tsc + Vite -> dist/index.html (single self-contained file)
 npm run smoke        # headless Chrome run of dist/ with screenshots in smoke/ (needs Chrome)
 npm run electron     # desktop app
 npm run dist         # installer for this system -> dist-app/
 npm run presets -- reference/nullstrike/levels.gd   # rebuild src/core/presets.json
-npx tsx scripts/sample-exports.ts <dir>              # write sample GLB / OBJ files
+npx tsx scripts/sample-exports.ts <dir>              # write sample GLB / OBJ files and texture ZIPs
 ```
 
 Repository: https://github.com/LinkAnima/Odd_Pixel_Orbis (branch `main`).
@@ -64,10 +64,11 @@ Installers are named `Orbis-Windows-Setup.exe`, `Orbis-Mac.dmg`, `Orbis-Linux.Ap
 | `src/core/schema.ts` | feature field definitions for the editor (plane + planet sets) |
 | `src/core/rtin.ts` | RTIN errors (exact, see below), triangle extraction, target search |
 | `src/core/lowpoly.ts` | pieces: chunks, LODs, skirts/base, collision; planet meshing + seam sync |
-| `src/core/mesh.ts` | piece -> faceted/smooth arrays (hard walls, normals shared across seams) |
+| `src/core/mesh.ts` | piece -> faceted/smooth arrays (hard walls, normals shared across seams), tangents |
+| `src/core/textures.ts` | texture bake: normal map (GL/DX) matched to the mesh, height EXR, masks, cavity, flow |
 | `src/core/jobs.ts`, `runner.ts`, `gen.worker.ts` | work runs in a Web Worker (inline blob), with a main-thread fallback |
 | `src/core/levels-gd.ts` | NULLSTRIKE levels.gd import and "Copy for levels.gd" export |
-| `src/export/` | GLB, OBJ, ZIP writers (no dependencies) |
+| `src/export/` | GLB, OBJ, ZIP, PNG, EXR writers (no dependencies) |
 | `src/view/viewport.ts` | three.js viewport, gizmos, picking (ray-march), handle dragging |
 | `src/main.ts`, `src/ui/`, `src/styles.css` | app, panels, project state, undo |
 | `electron/main.cjs` | desktop shell (loads dist/index.html; native save dialogs) |
@@ -93,6 +94,16 @@ All runtime libraries are bundled into `dist/index.html`, so `dependencies` is e
   re-propagates until stable, so faces split seams identically (crack-free) while the error bound
   still holds at the seam. Optional `edgeStep` additionally locks edges so different LODs meet.
 - **Low-poly needs a power-of-two grid**: plane res 470 (NULLSTRIKE) samples 512.
+- **UVs are OpenGL style (v up)** everywhere in the app and in OBJ; `glb.ts` flips v for glTF. Image row 0 is
+  v = 1: north (-z) on planes. GLBs always carry TANGENT (glTF convention, from `computeTangents`); normal maps
+  are baked against exactly those frames (interpolated and normalised per texel, as the shader does), so
+  faceted and smooth both match in Godot.
+- **Planet UVs**: 3x2 atlas (default) or 0..1 per face (`mesh.planetUv = "faces"`, forces one piece per face);
+  every face cell keeps a `PLANET_UV_MARGIN` (1/64) gutter. The baker fills gutters from the neighbouring
+  face (heights, masks) or by dilation (normals), and computes scalar maps with an extra margin sampled
+  across seams so blurs and AO are continuous. Curvature and cavity share one normalisation across all
+  images. Flow on planets runs on one graph over all six faces.
+- **Texture jobs are async** (`runJobAsync`: PNG/EXR use CompressionStream); `runJob` stays sync for the rest.
 - **Collision mesh** is named `<name>_colonly` (Godot import suffix, as in Simply Terrain).
 - **Noise**: FastNoiseLite JS port with Godot's defaults (OpenSimplex2S, FBm, lacunarity 2,
   gain 0.5). Matching Godot's output exactly has **not** been verified inside Godot yet.
@@ -106,19 +117,16 @@ All runtime libraries are bundled into `dist/index.html`, so `dependencies` is e
 ## Status
 
 Done: stage 1 (flat terrain, NULLSTRIKE generator, GLB/OBJ), stage 2 (low-poly RTIN, chunks,
-LODs, locked edges, skirts/solid base, collision), stage 3 (planets).
+LODs, locked edges, skirts/solid base, collision), stage 3 (planets), stage 4 (texture maps: ZIP export,
+normal map optionally embedded in the GLB; planets as a 3x2 atlas or six per-face sets, as the owner chose).
 
 Next, in the owner's agreed order:
-4. **Texture maps**: normal map (OpenGL Y+ and DirectX Y-) matched to the low-poly mesh, 32-bit
-   height EXR, RGBA masks (slope, curvature, height, AO), cavity, flow. Port from
-   simply_terrain.py (`compute_normal_map`, `compute_masks`, `write_exr`...). Planets: textures on
-   the same 3x2 layout as the UVs (default); the owner was asked whether they'd rather have six
-   separate textures and hasn't answered yet. Ask before building.
+4. (done) Texture maps. Not yet checked inside Godot itself: import a normal-mapped GLB and look.
 5. GeoTIFF / 16-bit PNG import for flat terrain (use geotiff.js; the Python reader is reference).
 6. FBX export (write ASCII FBX 7.4; three.js has no FBX exporter), batch export.
 
 Open questions for the owner: planet size range and triangle budget (starter planets are
-150 to 800 m), 3x2 vs six textures per planet, licence for this repo (third-party notices are in
+150 to 800 m), licence for this repo (third-party notices are in
 THIRD_PARTY_NOTICES.md; the owner cares about licences: only add open-source deps that allow
 commercial use).
 

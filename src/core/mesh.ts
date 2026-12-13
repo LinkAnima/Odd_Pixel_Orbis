@@ -8,6 +8,7 @@ export interface MeshData {
   normals: Float32Array;
   uvs: Float32Array;
   colors?: Float32Array;     // RGB barycentric (faceted only): drives neon wireframe shaders
+  tangents?: Float32Array;   // xyz + w (bitangent sign) per vertex, glTF convention; the normal maps are baked against these
   indices?: Uint32Array;
   triangles: number;
   vertices: number;
@@ -17,6 +18,7 @@ export interface MeshOptions {
   shading: "faceted" | "smooth";
   barycentric: boolean;
   scale: number;             // 1 = metres, 100 = centimetres
+  tangents?: boolean;
 }
 
 export function faceNormal(p: Float32Array, a: number, b: number, c: number, out: Float32Array, o: number, normalize = true) {
@@ -87,7 +89,8 @@ export function finalizePiece(piece: Piece, opt: MeshOptions): MeshData {
       }
       v += 3;
     }
-    return { positions, normals, uvs, indices, triangles: nf, vertices: total };
+    const tangents = opt.tangents ? computeTangents(positions, normals, uvs, indices) : undefined;
+    return { positions, normals, uvs, indices, tangents, triangles: nf, vertices: total };
   }
   const nv = nf * 3;
   const positions = new Float32Array(nv * 3);
@@ -105,5 +108,51 @@ export function finalizePiece(piece: Piece, opt: MeshOptions): MeshData {
       if (colors) colors[v * 3 + q] = 1;
     }
   }
-  return { positions, normals, uvs, colors, triangles: nf, vertices: nv };
+  const tangents = opt.tangents ? computeTangents(positions, normals, uvs) : undefined;
+  return { positions, normals, uvs, colors, tangents, triangles: nf, vertices: nv };
+}
+
+/** Per-vertex tangents from the UVs (OpenGL convention: v up). T follows +u, the bitangent
+ *  cross(N, T) * w follows +v, as glTF expects. Faceted meshes (unwelded) get each triangle's
+ *  exact frame; smooth ones the area-weighted average. Degenerate UVs (walls) get any frame. */
+export function computeTangents(p: Float32Array, n: Float32Array, uv: Float32Array, idx?: Uint32Array): Float32Array {
+  const nv = p.length / 3;
+  const nf = idx ? idx.length / 3 : nv / 3;
+  const tu = new Float64Array(nv * 3), tv = new Float64Array(nv * 3);
+  for (let t = 0; t < nf; t++) {
+    const a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, c = idx ? idx[t * 3 + 2] : t * 3 + 2;
+    const e1x = p[b * 3] - p[a * 3], e1y = p[b * 3 + 1] - p[a * 3 + 1], e1z = p[b * 3 + 2] - p[a * 3 + 2];
+    const e2x = p[c * 3] - p[a * 3], e2y = p[c * 3 + 1] - p[a * 3 + 1], e2z = p[c * 3 + 2] - p[a * 3 + 2];
+    const du1 = uv[b * 2] - uv[a * 2], dv1 = uv[b * 2 + 1] - uv[a * 2 + 1];
+    const du2 = uv[c * 2] - uv[a * 2], dv2 = uv[c * 2 + 1] - uv[a * 2 + 1];
+    const r = du1 * dv2 - du2 * dv1;
+    if (Math.abs(r) < 1e-14) continue;
+    // dP/du and dP/dv, scaled by the triangle's area (weights the smooth average)
+    const area = 0.5 * Math.hypot(e1y * e2z - e1z * e2y, e1z * e2x - e1x * e2z, e1x * e2y - e1y * e2x);
+    const ux = (e1x * dv2 - e2x * dv1) / r, uy = (e1y * dv2 - e2y * dv1) / r, uz = (e1z * dv2 - e2z * dv1) / r;
+    const vx = (e2x * du1 - e1x * du2) / r, vy = (e2y * du1 - e1y * du2) / r, vz = (e2z * du1 - e1z * du2) / r;
+    const lu = area / (Math.hypot(ux, uy, uz) || 1), lv = area / (Math.hypot(vx, vy, vz) || 1);
+    for (const v of [a, b, c]) {
+      tu[v * 3] += ux * lu; tu[v * 3 + 1] += uy * lu; tu[v * 3 + 2] += uz * lu;
+      tv[v * 3] += vx * lv; tv[v * 3 + 1] += vy * lv; tv[v * 3 + 2] += vz * lv;
+    }
+  }
+  const out = new Float32Array(nv * 4);
+  for (let v = 0; v < nv; v++) {
+    const nx = n[v * 3], ny = n[v * 3 + 1], nz = n[v * 3 + 2];
+    let x = tu[v * 3], y = tu[v * 3 + 1], z = tu[v * 3 + 2];
+    const d = x * nx + y * ny + z * nz;
+    x -= nx * d; y -= ny * d; z -= nz * d;
+    let l = Math.hypot(x, y, z);
+    if (l < 1e-12) {
+      // any unit vector perpendicular to the normal
+      if (Math.abs(nx) < 0.9) { x = 0; y = nz; z = -ny; } else { x = -nz; y = 0; z = nx; }
+      l = Math.hypot(x, y, z) || 1;
+    }
+    x /= l; y /= l; z /= l;
+    const bx = ny * z - nz * y, by = nz * x - nx * z, bz = nx * y - ny * x;
+    const w = bx * tv[v * 3] + by * tv[v * 3 + 1] + bz * tv[v * 3 + 2] < 0 ? -1 : 1;
+    out[v * 4] = x; out[v * 4 + 1] = y; out[v * 4 + 2] = z; out[v * 4 + 3] = w;
+  }
+  return out;
 }
