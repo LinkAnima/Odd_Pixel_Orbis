@@ -71,6 +71,7 @@ Installers are named `Orbis-Windows-Setup.exe`, `Orbis-Mac.dmg`, `Orbis-Linux.Ap
 | `src/export/` | GLB, OBJ, ZIP, PNG, EXR writers (no dependencies) |
 | `src/view/viewport.ts` | three.js viewport, gizmos, picking (ray-march), handle dragging |
 | `src/main.ts`, `src/ui/`, `src/styles.css` | app, panels, project state, undo |
+| `src/ui/help.ts` | user guide (F1 / Help button / Help menu); update its topics when the UI changes |
 | `electron/main.cjs` | desktop shell (loads dist/index.html; native save dialogs) |
 
 All runtime libraries are bundled into `dist/index.html`, so `dependencies` is empty on purpose

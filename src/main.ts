@@ -19,6 +19,7 @@ import { DEFAULT_MESH, isPow2, nextPow2, type MeshSettings, type PieceSet } from
 import { safeName } from "./core/jobs";
 import { Viewport, type Handle } from "./view/viewport";
 import { download, fmt, h, label, pickFile, seg, toast } from "./ui/dom";
+import { toggleHelp } from "./ui/help";
 
 // --- fonts (bundled, so the desktop app works offline) -------------------------------------
 for (const [family, url, weight] of [["Space Grotesk", sg500, "500"], ["Space Grotesk", sg700, "700"],
@@ -278,6 +279,7 @@ function renderHeader() {
       h("button", { class: "ghost", onclick: saveProject }, "Save"),
       h("button", { class: "ghost", title: "Undo (Ctrl+Z)", onclick: doUndo, disabled: !undo.length }, "Undo"),
       h("button", { class: "ghost", title: "Redo (Ctrl+Shift+Z)", onclick: doRedo, disabled: !redo.length }, "Redo"),
+      h("button", { class: "ghost", title: "User guide (F1)", onclick: () => toggleHelp() }, "Help"),
       h("button", { onclick: () => setTheme(theme === "dark" ? "light" : "dark") }, theme === "dark" ? "Void" : "Bone"),
     ),
   );
@@ -836,10 +838,13 @@ function doRedo() {
 window.addEventListener("keydown", (e) => {
   const typing = (e.target as HTMLElement).closest("input, textarea, select");
   const mod = e.ctrlKey || e.metaKey;
+  if (e.key === "F1") { e.preventDefault(); toggleHelp(); return; }
+  if (document.querySelector("dialog[open]")) return; // the guide or another dialog has the keys
   if (mod && e.key.toLowerCase() === "z" && !typing) { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
   if (mod && e.key.toLowerCase() === "y" && !typing) { e.preventDefault(); doRedo(); return; }
   if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); saveProject(); return; }
   if (e.key === "Escape" && pickMode) { endPick(); return; }
+  if (e.key.toLowerCase() === "f" && !mod && !e.altKey && !typing) { viewport.frame(); return; }
   if ((e.key === "Delete" || e.key === "Backspace") && !typing && selected >= 0) {
     feats().splice(selected, 1);
     selected = -1;
@@ -866,6 +871,7 @@ Object.assign(window, { oddpixel: {
   viewport,
   newProject, openProject, saveProject, importLevels,
   undo: doUndo, redo: doRedo,
+  help: toggleHelp,
   exportAs(format: "glb" | "obj") { project.export.format = format; commit(); renderRight(); return doExport(); },
   setMode(m: "plane" | "planet") {
     if (m === project.mode) return;

@@ -212,3 +212,24 @@ dialog h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -0.02em; }
 
 .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 48px; text-align: center;
   color: var(--ink-muted); font-size: 14px; pointer-events: none; }
+
+/* --- user guide (F1) ------------------------------------------------------------------------ */
+dialog.help { width: min(860px, 92vw); height: min(620px, 86vh); padding: 0; }
+dialog.help[open] { display: flex; flex-direction: column; }
+.help-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+.help-head button { border-color: transparent; }
+.help-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px 1fr; }
+.help-nav { display: flex; flex-direction: column; border-right: 1px solid var(--line); padding: 8px 0; overflow-y: auto; }
+.help-nav button { border: none; text-align: left; height: 32px; padding: 0 16px; }
+.help-nav button.on, .help-nav button.on:hover:not(:disabled) { background: var(--ink); color: var(--ground); }
+.help-body { overflow-y: auto; padding: 4px 28px 24px; font-size: 14px; scrollbar-width: thin; scrollbar-color: var(--grid) transparent; }
+.help-body h2 { font-size: 22px; letter-spacing: -0.03em; margin: 18px 0 12px; }
+.help-body p, .help-body li { color: var(--ink); }
+.help-body ul, .help-body ol { padding-left: 20px; }
+.help-body li { margin: 4px 0; }
+.help-body li ul { margin: 4px 0; }
+.help-body table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+.help-body td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vertical-align: top; }
+.help-body td:first-child { color: var(--ink-muted); width: 34%; }
+.help-body code, .help-body kbd { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.help-body kbd { border: 1px solid var(--line); background: var(--field); padding: 1px 5px; }

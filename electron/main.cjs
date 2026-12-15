@@ -120,6 +120,8 @@ function buildMenu() {
     ] },
     { role: "windowMenu" },
     { role: "help", submenu: [
+      { label: "User guide", accelerator: "F1", registerAccelerator: false, click: () => page(`${T}.help()`) },
+      { type: "separator" },
       { label: "Downloads and updates", click: () => shell.openExternal(HOME + "/releases") },
       { label: "Project page", click: () => shell.openExternal(HOME) },
       { type: "separator" },
